@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التمرين اليومي المنزلي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e7c86">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تمريني">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1d);--ink:light-dark(#11252a,#e8f1f2);--mute:light-dark(#6b8287,#87a2a7);--main:light-dark(#0e7c86,#167f89);--soft:light-dark(#e5f3f4,#132d31);--line:light-dark(#d3e6e8,#21414a);--acc:light-dark(#e8553a,#ff7a5e);--card:light-dark(#ffffff,#10252a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.65 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+.band{background:var(--main);color:#fff;padding:clamp(22px,4vw,48px) max(5vw,16px) 26px}
+.top{max-width:1180px;margin:auto;display:grid;gap:18px}
+.when{font-size:17px;opacity:.9}
+.band h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+.sub{font-size:20px;font-weight:600}
+.week{display:flex;flex-wrap:wrap;gap:8px;max-width:720px}
+.wd{appearance:none;border:2px solid rgba(255,255,255,.5);background:none;color:#fff;font:600 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;padding:6px 14px;border-radius:999px;min-height:44px;white-space:nowrap}
+.wd:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.wd.done{background:#fff;color:var(--main);border-color:#fff}
+.wd.today{box-shadow:0 0 0 3px var(--acc)}
+.wd.sel{border-color:#fff;border-width:3px}
+.wd i{font-style:normal;font-size:13px;opacity:.85}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:17px}
+.stats b{font:800 26px Cairo,sans-serif}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;max-width:620px}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .4s}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{max-width:1180px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.tab{flex:none;appearance:none;border:0;background:none;color:var(--ink);font:600 17px "IBM Plex Sans Arabic",sans-serif;padding:10px 16px;border-radius:999px;min-height:44px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--soft);color:var(--main)}
+.tab:focus-visible{outline:3px solid var(--main)}
+main{max-width:1180px;margin:auto;padding:22px max(5vw,16px) 60px}
+.view[hidden]{display:none}
+.block{margin:0 0 30px}
+.bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px}
+.bh h2{font-size:28px;font-weight:800}
+.bh span{color:var(--mute);white-space:nowrap}
+.note{background:var(--soft);border-radius:14px;padding:12px 16px;margin:8px 0 14px}
+.cards{display:grid;gap:14px}
+@media(min-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:start}
+.card.ok{border-color:var(--acc)}
+.fig{background:var(--soft);border-radius:14px;aspect-ratio:4/3;width:100%}
+.fig svg{display:block;width:100%;height:100%}
+.card h3{font-size:22px;font-weight:800}
+.en{color:var(--mute);font-size:15px;direction:ltr;unicode-bidi:isolate}
+.dose{display:inline-block;margin:6px 0 4px;font-weight:600;color:var(--main)}
+.card ol{margin:4px 0 6px;padding-inline-start:22px}
+.card li{margin:2px 0}
+.tip{font-size:16px;margin:4px 0;color:var(--ink)}
+.tip b{color:var(--main)}
+.why{font-size:16px;color:var(--mute);margin:4px 0}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{appearance:none;border:1.5px solid var(--main);background:none;color:var(--main);font:600 17px "IBM Plex Sans Arabic",sans-serif;border-radius:999px;padding:8px 18px;min-height:48px;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.chk[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.tm.run{background:var(--main);color:#fff}
+.vid{color:var(--mute);font-size:15px}
+.finish{display:block;width:100%;max-width:520px;margin:10px auto 0;background:var(--main);color:#fff;border:0;font-size:20px;padding:14px}
+.finish.dn{background:var(--acc)}
+@media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}.fig{max-width:260px}}
+.plate{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.plate{grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center}}
+.plate svg{width:100%;max-width:320px;display:block;margin:auto}
+.plate svg text{font:700 15px Cairo,sans-serif;fill:#fff}
+.food{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:20px}
+.fc{border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.fc h3{font-size:21px;margin-bottom:6px}
+.fc ul,.rules ul{margin:0;padding-inline-start:22px}
+.fc li,.rules li{margin:4px 0}
+.fh{font-size:28px;font-weight:800;margin:28px 0 8px}
+table.eq{border-collapse:collapse;width:100%;max-width:560px;font-size:18px}
+.eq th,.eq td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line)}
+.eq th{font-size:15px;color:var(--mute);font-weight:600}
+.eq td:last-child{font:800 19px Cairo,sans-serif;color:var(--main);white-space:nowrap;text-align:end}
+.food .stop{border-color:var(--acc)}.food .stop h3{color:var(--acc)}
+.hrow{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:start;gap:12px}
+.zbtn{flex:none;color:#fff;border-color:rgba(255,255,255,.7);font-size:15px;min-height:44px;padding:6px 14px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:520px;margin:0 0 22px;background:var(--acc);border:0;color:#fff;font:800 22px Cairo,sans-serif;padding:16px;border-radius:18px;min-height:64px;cursor:pointer}
+.gbtn:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+.rnd{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.rnd .btn[aria-pressed=true]{background:var(--main);color:#fff}
+.gmeta{color:var(--mute);text-align:center;font-size:16px}
+.gname{text-align:center;font-size:clamp(26px,5vw,34px);font-weight:800;margin-top:4px}
+.gdose{text-align:center;font-weight:600;color:var(--main);font-size:19px}
+.gbig{font:800 clamp(64px,18vw,110px)/1 Cairo,sans-serif;text-align:center;color:var(--main);margin:14px 0}
+.gnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.gnav .go{background:var(--main);color:#fff;font-size:19px;padding:10px 26px}
+.gbar{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0}
+.gbar i{display:block;height:100%;background:var(--acc)}
+body{zoom:var(--z,1)}
+.k{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:8px;vertical-align:-1px}
+.rules{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.rules section{border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.rules h3{font-size:22px;margin-bottom:6px}
+.stop{border-color:var(--acc)!important}
+.stop h3{color:var(--acc)}
+.test{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.test label{font-weight:600}
+.test input{font:600 20px Cairo,sans-serif;width:6em;min-height:48px;padding:6px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.hist{list-style:none;padding:0;margin:12px 0}
+.hist li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;max-width:420px}
+.hist b{font-family:Cairo,sans-serif;white-space:nowrap}
+.foot{color:var(--mute);font-size:15px;margin-top:26px}
+.fg{stroke:var(--ink);stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hd{fill:var(--ink)}
+.pr{stroke:var(--mute);stroke-width:3;fill:none;stroke-linecap:round}
+.pf{fill:light-dark(#cfe6e8,#1d3f45);stroke:var(--mute);stroke-width:1.5}
+.fl{stroke:var(--mute);stroke-width:2}
+.ar{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gd{stroke:var(--acc);stroke-width:1.8;stroke-dasharray:4 4;fill:none}
+.far{opacity:.4}
+.fcap{font-size:14px;color:var(--main);font-weight:600;margin-top:6px;min-height:2.6em;line-height:1.35}
+.ov{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(4px);display:grid;place-items:center;padding:12px;overflow-y:auto}
+.ov[hidden]{display:none}
+.pl{background:var(--card);border:1.5px solid var(--line);border-radius:22px;width:min(760px,100%);padding:clamp(14px,3vw,26px);box-shadow:0 20px 60px rgba(0,0,0,.18);max-height:calc(100dvh - 24px);overflow-y:auto}
+.plh{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.plh h2{font-size:clamp(26px,5vw,36px);font-weight:800}
+.stage{background:var(--soft);border-radius:18px;margin:12px 0;aspect-ratio:4/3;max-height:52dvh;width:100%}
+.stage svg{display:block;width:100%;height:100%}
+.bigcap{font:800 clamp(20px,4.4vw,28px)/1.35 Cairo,sans-serif;color:var(--main);min-height:2.8em;text-align:center}
+.pdots{display:flex;justify-content:center;gap:6px;margin:6px 0 12px}
+.pdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.pdots i.on{background:var(--acc)}
+.pctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:12px}
+.pl h3{font-size:21px;margin:14px 0 4px}
+.pl ul,.pl ol{margin:0;padding-inline-start:22px}
+.rest{grid-column:1/-1;background:var(--soft);border-radius:12px;padding:8px 14px;font-weight:600;color:var(--main);margin:6px 0}
+.smsg{flex-basis:100%;font-size:15px;color:var(--acc);margin:4px 0}
+.app{font-size:15px;opacity:.9;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;color:#fff;white-space:nowrap}
+.c-m{background:#2f7fc1}.c-f{background:#d9822b}.c-j{background:#7a5bb5}.c-s{background:#c8443a}
+.goals{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:12px 0}
+.gl{border:1.5px solid var(--line);border-radius:16px;padding:14px}.gl p{margin:8px 0 0}
+.gl .chip{font-size:16px;padding:4px 14px}
+.ladders{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.lad{border:1.5px solid var(--line);border-radius:16px;padding:14px}.lad h3{font-size:20px;margin-bottom:6px}
+.lad ol{margin:0;padding-inline-start:22px}.lad li.cur{color:var(--acc);font-weight:600}
+.lvl{display:grid;gap:8px;margin:8px 0}
+.lvl .btn{text-align:start;border-radius:14px}
+.lvl .btn[aria-pressed=true]{background:var(--main);color:#fff}
+.curlv{font-size:16px;margin:4px 0}.curlv b{color:var(--acc)}
+.treat{border:2px solid #d9a21b;background:light-dark(#fff6df,#2a2410);border-radius:18px;padding:16px;margin-top:18px}.treat h3{font-size:24px;margin-bottom:6px}.treat ul{margin:0;padding-inline-start:22px}
+.sticky{position:sticky;top:calc(-1*clamp(14px,3vw,26px));z-index:2;background:var(--card);padding-block:8px;margin-top:-8px}
+.back{background:var(--main);color:#fff;font-size:18px;flex:none}
+.rows{display:grid;gap:8px}
+@media(min-width:900px){.rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.row{appearance:none;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 12px 8px 8px;color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
+.row:focus-visible{outline:3px solid var(--main)}
+.mini{display:block;background:var(--soft);border-radius:10px;aspect-ratio:4/3}.mini svg{display:block;width:100%;height:100%}
+.rt{display:grid;gap:2px}.rt b{font-size:18px}.rt small{font-size:15px;color:var(--main);font-weight:600}
+.row .go{font-size:28px;color:var(--mute)}
+.donebar{background:var(--acc);color:#fff;font:800 20px Cairo,sans-serif;border-radius:14px;padding:12px 16px;margin-bottom:12px;text-align:center}
+.inst{border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:18px}.inst summary{font-weight:700;font-size:18px;cursor:pointer;min-height:32px}.inst h3{font-size:19px;margin:12px 0 4px}.inst ol{margin:0;padding-inline-start:22px}
+.hist .del{appearance:none;border:1.5px solid var(--line);background:none;color:var(--acc);font:700 20px Cairo,sans-serif;width:44px;height:44px;border-radius:50%;cursor:pointer;flex:none}
+.hist li{align-items:center}
+.undo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:8px 14px;max-width:420px}
+.remind{border:2px solid var(--main);border-radius:18px;padding:16px;margin-top:22px}.remind h3{font-size:22px;margin-bottom:4px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.mist{border-inline-start:4px solid var(--acc);padding:6px 12px;margin:12px 0;background:var(--soft);border-radius:8px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="top">
+<div class="hrow"><button class="btn zbtn" type="button" id="zoom">أ+ تكبير الخط</button>
+<div>
+<div class="app">التمرين اليومي المنزلي · كله بوزن الجسم، من غير أوزان ولا أدوات</div>
+<div class="when" id="when"></div>
+<h1 id="dname">النهارده</h1>
+<div class="sub" id="sname"></div>
+</div></div>
+<div class="week" id="week" aria-label="أيام الأسبوع"></div>
+<div class="stats">
+<span id="streakw"></span>
+</div>
+</div>
+</header>
+<nav><div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-v="plan" id="t-plan">التمرين</button>
+<button class="tab" role="tab" aria-selected="false" data-v="food" id="t-food">الأكل</button>
+<button class="tab" role="tab" aria-selected="false" data-v="grow" id="t-grow">فايدة التمارين</button>
+<button class="tab" role="tab" aria-selected="false" data-v="rules" id="t-rules">قواعد مهمة</button>
+<button class="tab" role="tab" aria-selected="false" data-v="test" id="t-test">قيس تقدمك</button>
+</div></nav>
+<main>
+<section class="view" id="v-plan"></section>
+<section class="view" id="v-food" hidden>
+<div class="plate">
+<svg viewBox="0 0 320 320" role="img" aria-label="الطبق: نصه خضار، ربعه بروتين، ربعه نشويات">
+<circle cx="160" cy="160" r="150" fill="none" stroke="var(--line)" stroke-width="10"/>
+<path d="M160 160 L160 18 A142 142 0 0 0 160 302 Z" fill="#3f9b4f"/>
+<path d="M160 160 L160 18 A142 142 0 0 1 302 160 Z" fill="#e8553a"/>
+<path d="M160 160 L302 160 A142 142 0 0 1 160 302 Z" fill="#d9a21b"/>
+<text x="90" y="150" text-anchor="middle">نص الطبق</text><text x="90" y="172" text-anchor="middle">خضار</text>
+<text x="222" y="98" text-anchor="middle">ربع</text><text x="222" y="120" text-anchor="middle">بروتين</text>
+<text x="222" y="208" text-anchor="middle">ربع</text><text x="222" y="230" text-anchor="middle">نشويات</text>
+</svg>
+<div>
+<h2 style="font-size:34px;font-weight:800">طبق بسيط في كل وجبة</h2>
+<p><b>البروتين بالشكل:</b> قطعة قد كف إيدك في كل وجبة.<br><b>النشويات وزيت الزيتون بالميزان:</b> بالجرام زي الجدول تحت.</p>
+<p>متقطعوش النشويات، لأنها الوقود بتاع التمرين والمخ. المهم الكمية والنوع.</p>
+</div>
+</div>
+<h2 class="fh">النشويات بالجرام</h2>
+<div class="note"><b>في اليوم كله:</b> لحد ٣٠٠ جم رز مطبوخ للرجالة، و٢٠٠–٢٥٠ جم للستات. أو أي بديل من الجدول بنفس القيمة. قسّمها على الوجبات.</div>
+<div class="scroll"><table class="eq">
+<thead><tr><th>بدل ١٠٠ جم رز مطبوخ، تقدر تاكل</th><th>الوزن</th></tr></thead>
+<tbody>
+<tr><td>رز مطبوخ</td><td>١٠٠ جم</td></tr>
+<tr><td>بطاطس مسلوقة</td><td>١٤٠ جم</td></tr>
+<tr><td>عيش (بلدي أو أسمر)</td><td>٦٥ جم</td></tr>
+<tr><td>عدس أو فول أو حمص مطبوخ</td><td>١٤٠ جم</td></tr>
+<tr><td>شوفان (وهو ني قبل الطبخ)</td><td>٤٠ جم</td></tr>
+</tbody></table></div>
+<p class="why">الأرقام تقريبية ومحسوبة على كمية الكربوهيدرات في كل نوع. البقوليات بتتحسب نشويات، وفيها بروتين وألياف كمان.</p>
+<div class="food">
+<div class="fc"><h3>العيش</h3><ul>
+<li>العيش مش ممنوع، بس بيتحسب من جرامات النشويات اللي فوق.</li>
+<li><b>الأحسن:</b> عيش بلدي سن أو ردة، عيش قمح كامل، عيش شوفان، عيش شعير أو حبوب كاملة.</li>
+<li><b>إزاي تختار:</b> اقرا المكونات. أول مكون لازم يكون <bdi>دقيق قمح كامل / whole wheat flour / whole grain</bdi>، مش <bdi>wheat flour</bdi> بس.</li>
+<li>اللون الغامق لوحده مش دليل، لأن بعض الأنواع بيتلونوا بالعسل الأسود أو الكراميل.</li>
+<li>دوّر على ألياف ٦ جم أو أكتر في كل ١٠٠ جم.</li>
+<li>هتلاقيه في أقسام المخبوزات في السوبر ماركتات الكبيرة، زي فتح الله وكارفور وسعودي وجورميه، أو أي سوبر ماركت كبير في البلد اللي انت فيها.</li></ul></div>
+<div class="fc"><h3><span class="k" style="background:#e8553a"></span>البروتين (قد كف الإيد)</h3><ul>
+<li>بيض كامل بالصفار</li>
+<li>صدور فراخ</li>
+<li>سمك مرتين أو ٣ في الأسبوع (سردين، ماكريل، سلمون، بلطي، تونة)</li>
+<li>زبادي يوناني أو جبنة قريش</li>
+<li>عدس، فول، حمص</li></ul></div>
+<div class="fc"><h3>زيت الزيتون والمكسرات</h3><ul>
+<li><b>زيت الزيتون:</b> ٢٠–٣٠ جم في اليوم كله، بما فيه زيت الطبيخ. يعني حوالي ٢ معلقة أكل.</li>
+<li>معلقة الأكل حوالي ١٣–١٤ جم، وكل ١٠ جم زيت فيهم حوالي ٩٠ سعر حراري، فقيسوه بالميزان أو بالمعلقة، متصبوش من الإزازة.</li>
+<li><b>مكسرات:</b> لوز أو عين جمل، حفنة صغيرة ٢٠–٣٠ جم في اليوم، من غير ملح.</li></ul></div>
+<div class="fc"><h3><span class="k" style="background:#3f9b4f"></span>الخضار والفاكهة</h3><ul>
+<li>نص الطبق خضار، ونوّع: بروكلي، كوسة، فاصوليا خضرا، جزر، فلفل، طماطم، خيار.</li>
+<li>ورقيات: جرجير، خس، سبانخ، كرنب.</li>
+<li>فاكهة: ثمرة واحدة في اليوم.</li></ul></div>
+<div class="fc"><h3>الكالسيوم من غير لبن</h3><ul>
+<li>زبادي يوناني</li>
+<li>سردين بعضمه</li>
+<li>طحينة</li>
+<li>بروكلي وكرنب وجرجير</li>
+<li>لوز</li>
+</ul></div>
+<div class="fc"><h3>فيتامين د والشمس</h3><ul>
+<li>الجسم بيصنع فيتامين د لما الشمس تلمس الجلد نفسه، وفيتامين د مهم عشان العضم يمتص الكالسيوم.</li>
+<li><b>يعني إيه ١٥–٢٠ دقيقة شمس:</b> تقعد أو تمشي في الشمس ١٥–٢٠ دقيقة، والوش والدراعات مكشوفين، أغلب أيام الأسبوع، في نص النهار تقريبًا (من ١١ الصبح لـ٣ العصر).</li>
+<li>لازم الشمس تكون على الجلد مباشرة. الشمس من ورا إزاز الشباك مبتعملش فيتامين د.</li>
+<li>متقعدش لحد ما الجلد يحمر.</li>
+<li>في الشتا، وفي البلاد الباردة اللي الشمس فيها ضعيفة، الشمس لوحدها مش كفاية. اعمل تحليل فيتامين د، والدكتور يقرر لو محتاج مكمل.</li></ul></div>
+<div class="fc"><h3>المية</h3><ul>
+<li>٦–٨ كوبايات في اليوم، إلا لو دكتورك قالك غير كده.</li>
+<li>القهوة والشاي باعتدال، من غير سكر، أو بستيفيا.</li></ul></div>
+</div>
+<h2 class="fh">الزيت والسكر والملح في البيت</h2>
+<div class="food">
+<div class="fc"><h3>الزيت</h3><ul>
+<li><b>اقطعوا من البيت كل الزيوت والسمنة، ما عدا زيت الزيتون.</b></li>
+<li>زيت الزيتون البكر (<bdi>Extra Virgin</bdi>) للسلطة وللطبيخ على نار هادية أو متوسطة.</li>
+<li><b>٢٠–٣٠ جم في اليوم كله</b>، بالميزان.</li></ul></div>
+<div class="fc"><h3>السكر</h3><ul>
+<li><b>اقطعوا السكر من البيت تمامًا:</b> الأبيض والبني.</li>
+<li><b>البديل: ستيفيا</b> للشاي والقهوة وأي حاجة محتاجة تحلية.</li>
+<li>العسل والعسل الأسود والمربى سكر برضو.</li></ul></div>
+<div class="fc"><h3>الملح</h3><ul>
+<li><b>٥ جم في اليوم كله بحد أقصى</b>، يعني حوالي معلقة شاي صغيرة مش مليانة، بما فيه ملح الطبيخ.</li>
+<li>زوّدوا الطعم بالليمون والتوم والبصل والكمون والأعشاب.</li></ul></div>
+</div>
+<div class="food">
+<div class="fc stop"><h3>ممنوع</h3><ul>
+<li>المقلي بكل أنواعه</li>
+<li>السكر، والحلويات، والجاتوه، والبسكوت، والمعجنات، والفطير</li>
+<li>العيش الأبيض: الفينو، والتوست الأبيض، والكايزر</li>
+<li>العصاير والمشروبات المسكرة والكانز</li>
+<li>اللانشون، والسجق، والبسطرمة، والهوت دوج</li>
+<li>كل الزيوت ما عدا زيت الزيتون، والسمنة والزيوت المهدرجة</li></ul></div>
+<div class="fc"><h3>قلّل</h3><ul>
+<li>الملح والمخللات</li>
+<li>الجبن المالح والجبن الأصفر</li>
+<li>الزبدة</li></ul></div>
+</div>
+<div class="food">
+<div class="fc"><h3>يوم كمثال: للرجالة</h3><p class="why">٣٠٠ جم رز أو ما يعادلها</p><ul>
+<li><b>الفطار:</b> ٣ بيضات، وخضار، و٦٥ جم عيش سن (يعادل ١٠٠ جم رز).</li>
+<li><b>الغدا:</b> صدر فراخ قد الكف، و١٠٠ جم رز، وبروكلي وسلطة، ومعلقة زيت زيتون.</li>
+<li><b>العشا:</b> زبادي يوناني أو جبنة قريش أو سمك، و١٤٠ جم بطاطس مسلوقة (تعادل ١٠٠ جم رز)، وسلطة، ومعلقة زيت زيتون.</li>
+<li><b>في النص:</b> ثمرة فاكهة، وحفنة لوز.</li></ul></div>
+<div class="fc"><h3>يوم كمثال: للستات</h3><p class="why">٢٠٠–٢٥٠ جم رز أو ما يعادلها</p><ul>
+<li><b>الفطار:</b> ٢–٣ بيضات، وخضار، و٦٥ جم عيش سن (يعادل ١٠٠ جم رز).</li>
+<li><b>الغدا:</b> صدر فراخ أو سمك قد الكف، و١٠٠ جم رز، وبروكلي وسلطة، ومعلقة زيت زيتون.</li>
+<li><b>العشا:</b> زبادي يوناني أو جبنة قريش، وسلطة كبيرة، ومعلقة زيت زيتون. ولو عايزة توصلي لـ٢٥٠ جم: ٧٠ جم بطاطس مسلوقة.</li>
+<li><b>في النص:</b> ثمرة فاكهة، وحفنة لوز.</li></ul></div>
+</div>
+<div class="treat" id="treat"><h3>يوم الجمعة: يوم الحلو</h3>
+<p>يوم في الأسبوع تفرّح فيه نفسك. مسموح فيه بحاجتين:</p>
+<ul><li><b>وجبة واحدة</b> بتحبها، حتى لو برة النظام.</li>
+<li><b>قطعة حلو واحدة</b>، زي قطعة جاتوه أو طبق صغير من حلو بتحبه.</li></ul>
+<p>باقي اليوم أكل عادي على النظام. ده مش يوم مفتوح، دي وجبة واحدة وقطعة حلو واحدة.</p></div>
+<p class="foot">لو دكتورك محدد لك أكل معين، كلامه هو اللي يمشي.</p>
+</section>
+<section class="view" id="v-grow" hidden>
+<h2 style="font-size:34px;font-weight:800">فايدة التمارين</h2>
+<p>البرنامج معمول عشان ٤ حاجات. كل تمرين عليه علامة ملونة بتقول هو بيفيد في أنهي واحدة منهم.</p>
+<div class="goals">
+<div class="gl"><span class="chip c-m">مرونة الحركة</span><p>المفاصل والضهر يفضلوا يتحركوا بمداهم الكامل من غير تيبس، والضهر يفضل مفرود ومايتقوسش.</p><p class="why" id="gl-m"></p></div>
+<div class="gl"><span class="chip c-f">التوازن ومنع الوقعة</span><p>التوازن وقوة الرجلين والقومة من الكرسي. دي أكتر حاجات ثبت في الأبحاث إنها بتقلل الوقعات.</p><p class="why" id="gl-f"></p></div>
+<div class="gl"><span class="chip c-j">قوة المفاصل</span><p>العضلات اللي حوالين الركبة والكتف والرقبة بتشيل الحمل عن المفصل، وبتقلل الوجع والخشونة والتيبس.</p><p class="why" id="gl-j"></p></div>
+<div class="gl"><span class="chip c-s">بناء العضلات</span><p>العضلة تتبني وتكبر شوية بشوية، عشان تفضل قوي وتقوم وتقعد وتشيل حاجتك بنفسك.</p><p class="why" id="gl-s"></p></div>
+</div>
+</section>
+<section class="view" id="v-rules" hidden>
+<div class="rules">
+<section><h3>قبل ما تبدأ</h3><ul>
+<li>لو بتاخد أي علاج بانتظام أو عملت أي عملية قبل كده، قول لدكتورك إنك هتبدأ البرنامج ده وخد رأيه.</li>
+<li>ابدأ هادي: أول أسبوعين جولة أو اتنين بس من تمارين القوة، وبعدين ٣ جولات.</li>
+<li>الالتزام أهم من الشدة. كل يوم حتى لو قليل أحسن من يوم كبير وبعده أسبوع راحة.</li></ul></section>
+<section><h3>وانت بتتمرن</h3><ul>
+<li><b>اتنفس طول الوقت.</b> ماتكتمش نفسك أبدًا، خصوصًا في التمارين الثابتة زي القعدة على الحيطة والبلانك.</li>
+<li><b>اختبار الكلام:</b> لازم تقدر تتكلم وانت بتتمرن. لو مش قادر تتكلم، هدّي.</li>
+<li><b>قاعدة الألم:</b> وجع خفيف لحد ٣ من ١٠ مقبول، بشرط إنه يروح في خلال يوم. لو زاد، قلل المدى أو العدد، ومتبطلش التمرين.</li></ul></section>
+<section class="stop"><h3>وقف فورًا واتصل بالدكتور لو حسيت بـ</h3><ul>
+<li>ألم أو ضغط أو تقل في الصدر</li>
+<li>دوخة أو زغللة</li>
+<li>نهجان أكتر من الطبيعي</li>
+<li>دقات قلب سريعة أو مش منتظمة</li>
+<li>تنميل أو ضعف في دراع أو رجل</li></ul></section>
+<section><h3>المفاصل والرجلين</h3><ul>
+<li><b>الركبة:</b> لو بتوجع، علّي الكرسي بمخدة وانزل نزلة أصغر، ومتوقفش التمرين.</li>
+<li><b>الكتف والرقبة في البرد:</b> خد دش دافي أو حط فوطة سخنة ٥ دقايق قبل التمرين.</li>
+<li><b>الرجلين:</b> متقعدش أو تقف أكتر من ساعة من غير حركة. اعمل ضخ الكاحل وارفع رجليك على مخدة وانت بتريح.</li>
+<li><b>الأرض:</b> لو النزول على الأرض صعب، اعمل تمارين النوم على السرير.</li></ul></section>
+<section><h3>الراحة بين التمارين</h3><ul>
+<li><b>الإحماء والتهدئة:</b> من غير راحة، من تمرين للتاني على طول.</li>
+<li><b>القوة:</b> ٤٥ ثانية بين كل تمرين والتاني، ودقيقتين بين كل جولة والتانية.</li>
+<li><b>التوازن:</b> ٣٠ ثانية.</li>
+<li><b>الضهر والرقبة:</b> ٢٠ ثانية.</li>
+<li><b>الركبة والرجلين:</b> ٣٠ ثانية.</li>
+<li><b>بعد المشي:</b> دقيقة، وبعدين كمّل.</li>
+<li>لو لسه نهجان أو دقات قلبك سريعة، ارتاح أكتر. الأرقام دي حد أدنى مش حد أقصى.</li></ul></section>
+<section><h3>لو بتروح الجيم</h3><ul>
+<li>يوم الجيم بيغني عن يوم القوة. اعمل بس جزء التهدئة في البيت.</li>
+<li>لو فاتك يوم، كمّل من النهارده عادي.</li></ul></section>
+</div>
+<h2 class="fh">عشان العضلة تكبر: صعّب التمرين مع الوقت</h2>
+<p>العضلة بتكبر لما تطلب منها شوية أكتر كل فترة، ومعاها بروتين كفاية ونوم كويس. لو فضلت تعمل نفس الحاجة بنفس السهولة، العضلة هتفضل زي ما هي.</p>
+<div class="note"><b>القاعدة:</b> لما تقدر تعمل أعلى عدد مكتوب في كل الجولات، وتحس إنك لسه قادر تعمل عدّتين زيادة، انقل للمستوى اللي بعده. لو المستوى الجديد صعب أوي، اعمله في أول جولة بس والباقي في المستوى القديم، لحد ما يسهل.<br><b>الترتيب:</b> زوّد العدد الأول، بعدين زوّد الجولات لـ٣، بعدين انقل للمستوى الأصعب.</div>
+<div id="ladders" class="ladders"></div>
+<p class="why">تقدر تختار مستواك في كل تمرين من زرار "▶ شوف الحركة بالتفصيل"، وهيفضل محفوظ ويظهر على كارت التمرين.</p>
+</section>
+<section class="view" id="v-test" hidden>
+<h2 style="font-size:34px;font-weight:800">اختبار القومة من الكرسي</h2>
+<p>مرة كل شهر: اقعد على كرسي من غير مساند، وحط دراعاتك متقاطعة على صدرك، وعد كام مرة تقدر تقوم وتقعد في ٣٠ ثانية. سجل الرقم هنا وشوف بتتحسن إزاي.</p>
+<div class="test">
+<button class="btn tm" id="t30" type="button">ابدأ عداد ٣٠ ثانية</button>
+<label for="tval">عدد المرات</label>
+<input id="tval" type="number" inputmode="numeric" min="0" max="60">
+<button class="btn" id="tsave" type="button">سجّل</button>
+</div>
+<ul class="hist" id="hist"></ul>
+<div class="note"><b>الطبيعي في ٣٠ ثانية تقريبًا:</b> الراجل من ١٤ لـ١٩ مرة، والست من ١٢ لـ١٧ مرة.<br>لو رقمك لسه أقل من كده، ولا يهمك. كمّل على التمارين، وهتلاقي الرقم بيزيد شهر بعد شهر.</div>
+<div id="undo" class="undo" hidden><span>اتمسح القياس.</span><button type="button" class="btn" id="undob">↶ رجّعه</button></div>
+</section>
+</main>
+<div class="ov" id="gs" hidden role="dialog" aria-modal="true" aria-label="تمرين النهارده خطوة بخطوة"><div class="pl" id="gsp"></div></div>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="pt">
+<div class="pl">
+<div class="plh sticky"><div><h2 id="pt"></h2><div class="en" id="pe"></div></div><button type="button" class="btn back" id="pclose">→ رجوع</button></div>
+<div class="stage" id="stage"></div>
+<div class="bigcap" id="pcap" aria-live="polite"></div>
+<div class="pdots" id="pdots"></div>
+<div class="pctl"><button type="button" class="btn" id="pplay">⏸ وقّف</button><button type="button" class="btn" id="pslow">🐢 أبطأ</button></div>
+<div id="pbody"></div>
+<div class="gnav"><button type="button" class="btn back" id="pclose2">→ رجوع</button></div>
+</div>
+</div>
+<script>
+{
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const chair=x=>`<path class="pr" d="M${x} 34V84M${x} 60H${x+24}V84"/>`;
+const counter=x=>`<rect class="pf" x="${x}" y="50" width="28" height="34" rx="2"/>`;
+const wall=x=>`<rect class="pf" x="${x}" y="2" width="8" height="82"/>`;
+const table=x=>`<path class="pr" d="M${x} 50H${x+30}M${x+4} 50V84M${x+26} 50V84"/>`;
+const door=x=>`<path class="pr" stroke-width="5" d="M${x} 2V84"/>`;
+const mk=(b,c)=>Object.assign({},b,c);
+const sh=(p,dx,dy,keep)=>{const o={};for(const k in p)o[k]=keep.includes(k)?p[k]:[p[k][0]+dx,p[k][1]+dy];return o};
+const ST={H:[60,12],N:[60,20],P:[60,48],K1:[61,66],A1:[60,82],T1:[67,84],K2:[59,66],A2:[58,82],T2:[65,84],E1:[62,34],W1:[64,46],E2:[58,34],W2:[57,46]};
+const FR={H:[60,12],N:[60,20],P:[60,48],K1:[64,66],A1:[66,82],T1:[70,84],K2:[56,66],A2:[54,82],T2:[50,84],E1:[66,34],W1:[68,46],E2:[54,34],W2:[52,46]};
+const SE={H:[40,22],N:[40,30],P:[38,58],K1:[58,58],A1:[58,82],T1:[65,84],K2:[57,58],A2:[57,82],T2:[64,84],E1:[44,44],W1:[52,54],E2:[42,44],W2:[50,54]};
+const STc=mk(ST,{E1:[72,36],W1:[87,50]});
+const WK={H:[56,12],N:[56,20],P:[57,48],K1:[66,64],A1:[70,82],T1:[77,84],K2:[52,66],A2:[46,80],T2:[50,84],E1:[52,34],W1:[48,44],E2:[62,34],W2:[66,44]};
+const D={
+march:{k:[ST,mk(ST,{K1:[72,56],A1:[71,72],T1:[78,73],E2:[64,30],W2:[70,24],E1:[56,34],W1:[52,44]})],du:700,hd:[200,300],cap:['اقف مفرود','ارفع الركبة لمستوى الوسط','الدراع العكس قدام','نزّل وبدّل الرجل']},
+shoulders:{k:[mk(FR,{E1:[72,24],W1:[84,24],E2:[48,24],W2:[36,24]}),mk(FR,{E1:[72,18],W1:[84,14],E2:[48,18],W2:[36,14]})],du:500,hd:[100,100],g:'<circle class="gd" cx="86" cy="19" r="7"/><circle class="gd" cx="34" cy="19" r="7"/>',cap:['افرد دراعاتك على الجنب','دواير صغيرة لفوق','ولورا','وكبّر الدايرة بالراحة']},
+ankles:{p:chair(28),k:[mk(SE,{A1:[78,62],T1:[80,54]}),mk(SE,{A1:[78,62],T1:[87,66]})],du:700,hd:[300,300],cap:['رجلك مفرودة قدامك','زق الصوابع لقدام','زي دواسة البنزين','وشدها ناحيتك']},
+kneeext:{p:chair(28),k:[SE,mk(SE,{A1:[80,57],T1:[83,50]})],hd:[600,900],g:'<path class="gd" d="M58 57H104"/>',cap:['اقعد وضهرك مفرود','افرد رجلك لقدام','لحد الخط المتقطع','نزّل بهدوء']},
+kneehold:{p:chair(28),k:[SE,mk(SE,{A1:[80,57],T1:[83,50]})],hd:[600,4000],g:'<path class="gd" d="M58 57H104"/>',cap:['اقعد وضهرك مفرود','افرد رجلك خالص','شد الفخد وثبت ٥ ثواني','نزّل بهدوء']},
+hipswing:{p:counter(86),k:[STc,mk(STc,{K1:[68,62],A1:[76,78],T1:[83,78]})],du:800,hd:[200,200],cap:['امسك في الرخامة','مرجح الرجل لقدام','وسطك ثابت ميلفش','رجّعها لورا']},
+sts:{p:chair(20),k:[
+{H:[38,22],N:[36,30],P:[32,58],K1:[54,58],A1:[54,82],T1:[61,84],K2:[53,58],A2:[53,82],T2:[60,84],E1:[46,36],W1:[56,38],E2:[44,36],W2:[54,38]},
+{H:[52,30],N:[46,36],P:[34,58],K1:[55,58],A1:[54,82],T1:[61,84],K2:[54,58],A2:[53,82],T2:[60,84],E1:[56,42],W1:[66,42],E2:[54,42],W2:[64,42]},
+{H:[56,10],N:[55,18],P:[53,46],K1:[56,64],A1:[54,82],T1:[61,84],K2:[55,64],A2:[53,82],T2:[60,84],E1:[62,26],W1:[70,28],E2:[60,26],W2:[68,28]}],
+du:1100,hd:[700,700],g:'<path class="gd" d="M54 52V84"/>',cap:['اقعد على طرف الكرسي','ميّل صدرك لقدام، أنفك فوق صوابعك','ازق بالكعب واقف','اقف مفرود وشد الأرداف','ارجع بوسطك لورا وانزل ببطء','اقعد بهدوء، متقعش على الكرسي']},
+wallpush:{p:wall(100),k:[{H:[88,18],N:[84,24],P:[66,50],K1:[56,66],A1:[48,82],T1:[54,84],K2:[56,66],A2:[48,82],T2:[54,84],E1:[92,24],W1:[100,24],E2:[91,25],W2:[100,25]},{H:[94,24],N:[90,30],P:[69,52],K1:[57,67],A1:[48,82],T1:[54,84],K2:[57,67],A2:[48,82],T2:[54,84],E1:[92,40],W1:[100,26],E2:[91,40],W2:[100,27]}],du:1200,hd:[400,500],g:'<path class="gd" d="M48 82L90 22"/>',cap:['جسمك مفرود، إيديك في مستوى كتفك','قرّب صدرك من الحيطة','الكوع لتحت مش للجنب','ازق وارجع']},
+bridge:{k:[{H:[14,76],N:[22,80],P:[52,80],K1:[66,62],A1:[76,82],T1:[83,84],K2:[65,63],A2:[75,82],T2:[82,84],E1:[32,82],W1:[42,82],E2:[31,82],W2:[41,82]},{H:[14,76],N:[22,80],P:[50,64],K1:[68,59],A1:[76,82],T1:[83,84],K2:[67,60],A2:[75,82],T2:[82,84],E1:[32,82],W1:[42,82],E2:[31,82],W2:[41,82]}],du:1200,hd:[500,2000],g:'<path class="gd" d="M22 80L68 58"/>',cap:['نام على ضهرك، رجليك على الأرض','ارفع وسطك بالأرداف','خط مستقيم من الكتف للركبة، ثبت','نزّل بالراحة']},
+proneyt:{k:[{H:[92,74],N:[84,78],P:[46,80],K1:[30,81],A1:[14,82],T1:[10,84],K2:[30,81],A2:[14,82],T2:[10,84],E1:[96,80],W1:[108,80],E2:[96,80],W2:[108,80]},{H:[92,73],N:[84,78],P:[46,80],K1:[30,81],A1:[14,82],T1:[10,84],K2:[30,81],A2:[14,82],T2:[10,84],E1:[96,74],W1:[108,68],E2:[96,74],W2:[108,68]}],du:1000,hd:[500,2000],cap:['نام على بطنك، دراعاتك قدامك','ارفع الدراعات شوية','ضم لوحين الكتف، ثبت ثانيتين','نزّل بهدوء']},
+birddog:{k:[{H:[80,50],N:[72,56],P:[40,58],K1:[42,84],A1:[24,84],T1:[20,82],K2:[40,84],A2:[22,84],T2:[18,82],E1:[72,70],W1:[72,84],E2:[71,70],W2:[71,84]},{H:[80,50],N:[72,56],P:[40,58],K1:[24,57],A1:[8,56],T1:[4,60],K2:[40,84],A2:[22,84],T2:[18,82],E1:[72,70],W1:[72,84],E2:[86,54],W2:[100,52]}],du:1300,hd:[500,3000],g:'<path class="gd" d="M36 50H78"/>',cap:['على إيديك وركبك، ضهرك زي الترابيزة','مد الدراع والرجل العكس','ثبت ٣ ثواني، الوسط ميلفش','ارجع وبدّل الناحية']},
+calf:{p:counter(86),k:[STc,sh(STc,0,-7,['T1','T2'])],du:900,hd:[400,1000],cap:['اقف ماسك في الرخامة','اطلع على أطراف صوابعك','لأعلى نقطة، ثبت ثانية','انزل ببطء']},
+wallsit:{p:wall(10),k:[{H:[26,12],N:[24,20],P:[22,48],K1:[30,66],A1:[38,82],T1:[45,84],K2:[29,66],A2:[37,82],T2:[44,84],E1:[24,34],W1:[26,46],E2:[23,34],W2:[25,46]},{H:[24,36],N:[22,44],P:[22,64],K1:[42,58],A1:[42,82],T1:[49,84],K2:[41,58],A2:[41,82],T2:[48,84],E1:[24,54],W1:[34,58],E2:[23,54],W2:[33,58]}],du:1500,hd:[600,4000],g:'<path class="gd" d="M20 64H62M42 54V84"/>',cap:['ضهرك على الحيطة، رجليك قدامك خطوة','انزل ببطء','ثبت: الركبة فوق الكعب، اتنفس','اطلع بهدوء']},
+plank:{p:counter(86),k:[{H:[80,14],N:[78,22],P:[74,48],K1:[74,66],A1:[74,82],T1:[81,84],K2:[73,66],A2:[73,82],T2:[80,84],E1:[84,34],W1:[92,46],E2:[83,34],W2:[91,46]},{H:[90,36],N:[84,42],P:[60,58],K1:[46,69],A1:[32,80],T1:[36,84],K2:[45,69],A2:[31,80],T2:[35,84],E1:[88,50],W1:[100,50],E2:[87,50],W2:[99,50]}],du:1500,hd:[600,4000],g:'<path class="gd" d="M28 82L90 38"/>',cap:['اقف قدام الرخامة','حط كوعك عليها ورجّع رجليك','جسمك خط واحد، شد بطنك واتنفس','قوم بهدوء']},
+oneleg:{p:counter(86),k:[STc,mk(STc,{K1:[66,60],A1:[62,76],T1:[68,77]})],du:900,hd:[500,3000],cap:['اقف ماسك بصباع واحد','ارفع رجل من الأرض','ثبت وبص قدامك','نزّل وبدّل']},
+tandem:{k:[mk(ST,{K1:[64,66],A1:[66,82],T1:[73,84],K2:[56,66],A2:[54,82],T2:[61,84],E1:[66,28],W1:[78,30],E2:[54,28],W2:[42,30]}),mk(ST,{H:[62,12],N:[62,20],P:[62,48],K1:[66,66],A1:[73,82],T1:[80,84],K2:[63,66],A2:[66,82],T2:[73,84],E1:[68,28],W1:[80,30],E2:[56,28],W2:[44,30]})],du:900,hd:[300,300],g:'<path class="gd" d="M20 87H104"/>',cap:['الكعب قدام الصوابع على طول','خطوة صغيرة','الكعب لازق في الصوابع','خطوة تانية']},
+walk:{k:[WK,mk(WK,{K1:[52,66],A1:[46,80],T1:[50,84],K2:[66,64],A2:[70,82],T2:[77,84],E1:[62,34],W1:[66,44],E2:[52,34],W2:[48,44]})],du:600,hd:[0,0],cap:['راسك مرفوعة','وحرّك دراعاتك','بسرعة تقدر تتكلم فيها','بس متقدرش تغني']},
+chintuck:{p:chair(28),k:[SE,mk(SE,{H:[35,22]})],du:900,hd:[500,3000],g:'<path class="gd" d="M40 4V30"/>',cap:['اقعد مفرود، بص قدامك','رجّع دقنك لورا','دقن مزدوجة، ثبت ٥ ثواني','ارتاح']},
+neckiso:{p:chair(28),k:[mk(SE,{E1:[54,32],W1:[48,20]}),mk(SE,{E1:[54,32],W1:[47,20],H:[41,22]})],du:600,hd:[600,3500],cap:['كفك على جبهتك','ازق راسك في إيدك','الراس متتحركش، ثبت ٥ ثواني','ارتاح، وبعدين الجنب والورا']},
+wallangel:{x0:'<rect class="pf" x="22" y="2" width="76" height="82" opacity=".5"/>',k:[mk(FR,{E1:[74,26],W1:[76,12],E2:[46,26],W2:[44,12]}),mk(FR,{E1:[72,10],W1:[66,3],E2:[48,10],W2:[54,3]})],du:1500,hd:[500,600],cap:['ضهرك وراسك على الحيطة، دراعاتك زي W','طلّع لفوق ببطء','على قد ما تقدر والضهر لازق','نزّل لـW تاني']},
+thoracic:{p:'<path class="pr" d="M34 40V84M34 60H58V84"/>',k:[{H:[42,20],N:[42,28],P:[40,58],K1:[60,58],A1:[62,82],T1:[69,84],K2:[59,58],A2:[61,82],T2:[68,84],E1:[52,18],W1:[44,14],E2:[34,20],W2:[40,14]},{H:[26,32],N:[32,38],P:[40,58],K1:[60,58],A1:[62,82],T1:[69,84],K2:[59,58],A2:[61,82],T2:[68,84],E1:[38,24],W1:[28,24],E2:[24,40],W2:[24,30]}],du:1400,hd:[500,1500],cap:['اقعد، إيديك ورا راسك','ميّل لورا فوق ضهر الكرسي','على قد ما يريحك','ارجع مفرود']},
+doorway:{p:door(84),k:[{H:[64,12],N:[64,20],P:[64,48],K1:[68,66],A1:[70,82],T1:[77,84],K2:[60,66],A2:[58,82],T2:[65,84],E1:[82,20],W1:[82,6],E2:[62,34],W2:[62,46]}],du:1200,hd:[500,3000],cap:['دراعك على حلق الباب، الكوع في مستوى الكتف','اخطي خطوة لقدام','شد خفيف في الصدر، ثبت واتنفس','ارجع']},
+pendulum:{p:table(6),k:[{H:[30,40],N:[38,46],P:[62,50],K1:[62,66],A1:[60,82],T1:[67,84],K2:[64,66],A2:[66,82],T2:[73,84],E1:[40,58],W1:[38,70],E2:[33,48],W2:[28,50]}],du:800,hd:[0,0],g:'<ellipse class="gd" cx="44" cy="72" rx="9" ry="4"/>',cap:['اسند وميّل لقدام، الدراع سايب','حرّك جسمك بخفة','الدراع يتمرجح لوحده','دواير صغيرة']},
+wallwalk:{p:wall(100),k:[{H:[76,12],N:[76,20],P:[76,48],K1:[77,66],A1:[76,82],T1:[83,84],K2:[75,66],A2:[74,82],T2:[81,84],E1:[88,24],W1:[98,22],E2:[74,34],W2:[73,46]}],du:1600,hd:[500,3000],cap:['اقف قدام الحيطة','صوابعك تمشي لفوق','لأعلى نقطة مريحة، ثبت ٥ ثواني','انزل ببطء']},
+prone:{k:[{H:[92,74],N:[84,78],P:[46,80],K1:[30,81],A1:[14,82],T1:[10,84],K2:[30,81],A2:[14,82],T2:[10,84],E1:[70,82],W1:[58,82],E2:[70,82],W2:[58,82]}],du:2000,hd:[200,200],cap:['نام على بطنك','اتنفس بهدوء','سيب ضهرك يرتاح','كمّل']},
+slr:{k:[{H:[14,76],N:[22,80],P:[54,80],K1:[74,80],A1:[94,80],T1:[96,74],K2:[70,62],A2:[80,82],T2:[87,84],E1:[32,82],W1:[42,82],E2:[31,82],W2:[41,82]}],du:1300,hd:[500,1500],g:'<path class="gd" d="M60 62H104"/>',cap:['رجل مثنية ورجل مفرودة','شد الفخد وارفع','لحد مستوى الركبة التانية (الخط)','نزّل ببطء']},
+calfstretch:{p:wall(100),k:[{H:[82,16],N:[80,24],P:[70,48],K1:[78,64],A1:[78,82],T1:[85,84],K2:[58,66],A2:[48,82],T2:[54,84],E1:[90,26],W1:[100,26],E2:[89,27],W2:[100,27]},{H:[88,24],N:[84,30],P:[66,52],K1:[80,66],A1:[78,82],T1:[85,84],K2:[50,67],A2:[36,82],T2:[42,84],E1:[92,34],W1:[100,30],E2:[91,34],W2:[100,31]}],du:1300,hd:[500,3000],cap:['إيديك على الحيطة','الرجل اللي ورا مفرودة والكعب على الأرض','ميّل لقدام، شد في السمانة، ثبت','ارجع']},
+hamstring:{p:chair(18),k:[{H:[34,20],N:[32,28],P:[30,58],K1:[56,66],A1:[80,80],T1:[82,72],K2:[48,58],A2:[48,82],T2:[55,84],E1:[38,44],W1:[46,56],E2:[37,44],W2:[45,56]}],du:1300,hd:[500,3000],cap:['اقعد على الطرف، رجل مفرودة على الكعب','ميّل لقدام من الوسط','ضهرك مفرود، شد خفيف ورا الفخد','ارجع']},
+legsup:{p:'<path class="pr" d="M72 60H98M74 60V84M96 60V84"/>',k:[{H:[12,76],N:[20,80],P:[56,80],K1:[72,60],A1:[94,58],T1:[96,52],K2:[71,61],A2:[93,59],T2:[95,53],E1:[30,82],W1:[40,82],E2:[29,82],W2:[39,82]}],du:900,hd:[300,300],cap:['رجليك أعلى من مستوى قلبك','حرّك صوابعك','اتنفس بهدوء','ارتاح']},
+breathe:{p:chair(28),k:[mk(SE,{E1:[48,42],W1:[46,50]}),mk(SE,{H:[40,20],N:[40,28],E1:[48,42],W1:[49,50]})],du:2500,hd:[300,600],cap:['إيدك على بطنك','نفس من مناخيرك ٤ عدّات','بطنك تطلع','طلّع من بقك ٦ عدّات']}
+};
+// poses built from the first one
+D.doorway.k.push(sh(D.doorway.k[0],8,0,['E1','W1']));
+D.pendulum.k.push(mk(D.pendulum.k[0],{E1:[44,58],W1:[52,68]}));
+D.wallwalk.k.push(mk(D.wallwalk.k[0],{E1:[86,10],W1:[96,3]}));
+D.prone.k.push(mk(D.prone.k[0],{N:[84,77],P:[46,79]}));
+D.slr.k.push(mk(D.slr.k[0],{K1:[73,73],A1:[92,66],T1:[93,60]}));
+D.hamstring.k.push(mk(D.hamstring.k[0],{H:[50,30],N:[44,36],E1:[52,48],W1:[62,62],E2:[51,48],W2:[61,62]}));
+D.legsup.k.push(mk(D.legsup.k[0],{T1:[99,55],T2:[98,56]}));
+const E={
+march:{n:'مشي في المكان',e:'March in place',d:'دقيقتين',s:['ارفع ركبة ورا التانية وحرك دراعاتك.','ابدأ بهدوء وزوّد السرعة شوية بشوية.'],ez:'امسك في ضهر كرسي لو محتاج.',t:120},
+shoulders:{n:'لف الكتاف والدراعات',e:'Shoulder & arm circles',d:'١٠ لقدام و١٠ لورا',s:['لف كتافك لفوق ولورا.','افرد دراعاتك على الجنب واعمل دواير صغيرة، وكبّرها بالراحة.'],ez:'لو الكتف بيوجع، خلّي الدواير صغيرة.'},
+ankles:{n:'ضخ الكاحل',e:'Ankle pumps',d:'٢٠ مرة لكل رجل',s:['اقعد وافرد رجلك قدامك.','شد صوابع رجلك ناحيتك، وبعدين زقها لقدام زي دواسة البنزين.'],w:'بيشغّل عضلة السمانة اللي بتساعد الدم يرجع من الرجلين لفوق. اعمله كمان كل ساعة لو قاعد كتير.'},
+kneeext:{n:'فرد الركبة وانت قاعد',e:'Seated knee extension',d:'١٠ لكل رجل',s:['اقعد على كرسي وضهرك مفرود.','افرد رجلك لقدام لحد ما تتفرد، ونزّلها بهدوء.'],c:['الرجل تتفرد لحد الخط المتقطع، يعني موازية للأرض','ضهرك لازق في الكرسي ومتميلش لورا']},
+kneehold:{n:'فرد الركبة مع ثبات',e:'Knee extension hold',d:'١٥ مرة لكل رجل',s:['اقعد على كرسي.','افرد رجلك خالص وشد عضلة الفخد.','ثبت ٥ ثواني ونزّل.'],w:'عضلة الفخد القوية بتشيل الحمل عن الركبة وبتقلل وجع الخشونة.',c:['افرد الركبة لحد ما تتقفل خالص','شد عضلة الفخد كأنك بتزق ضهر الركبة لتحت','صوابع الرجل ناحيتك']},
+hipswing:{n:'مرجحة الرجل',e:'Leg swings',d:'١٠ لكل رجل',s:['امسك في الرخامة أو ضهر كرسي.','مرجح رجلك لقدام ولورا بهدوء، من غير ما تلف وسطك.']},
+sts:{n:'القومة من على الكرسي',e:'Sit-to-stand',d:'٨–١٢ مرة',s:['اقعد على طرف الكرسي ورجليك على الأرض.','ميّل صدرك لقدام شوية واقف من غير ما تسند بإيديك.','انزل ببطء لحد ما تلمس الكرسي، وقوم تاني.'],ez:'حط مخدة على الكرسي يعلّيه، أو اسند بإيديك على رجليك.',hd:'انزل في ٣ ثواني، أو اقف ثانية قبل ما تلمس الكرسي.',w:'ده أهم تمرين عشان تفضل تقوم من على الكرسي والسرير لوحدك.',c:['رجليك بعرض الحوض، والرجلين ورا الركبة شوية (الخط المتقطع)','الكعب على الأرض طول الوقت','الركبة في اتجاه صوابع الرجل، متدخلش لجوه','انزل لحد ما الأرداف تلمس الكرسي بس، متسيبش تقلك'],m:'إنك تقع على الكرسي بسرعة. النزول البطيء في ٣ ثواني هو اللي بيبني العضلة.'},
+wallpush:{n:'الضغط على الحيطة',e:'Wall push-up',d:'٨–١٢ مرة',s:['اقف قدام الحيطة على بعد خطوة كبيرة، وإيديك عليها في مستوى كتافك.','قرّب صدرك من الحيطة، وجسمك مفرود زي اللوح.','ازق نفسك وارجع.'],ez:'قرّب رجليك من الحيطة.',hd:'اعمله على حرف الرخامة بدل الحيطة.',c:['الجسم من الكعب للراس خط واحد (الخط المتقطع)','إيديك أعرض من كتافك شوية','الكوع لتحت ولورا، مش طالع على الجنب','قرّب لحد ما الأنف تبقى على بعد شبر من الحيطة'],m:'إن الوسط ينزل لقدام أو يطلع لفوق.'},
+bridge:{n:'رفع الحوض',e:'Glute bridge',d:'١٠–١٥ مرة',s:['نام على ضهرك، ركبك مثنية ورجليك على الأرض.','ارفع وسطك لحد ما جسمك يبقى خط من الكتف للركبة.','ثبت ثانيتين ونزّل بالراحة.'],ez:'ارفع لنص المسافة بس، أو اعمله على السرير.',hd:'ثبت ٥ ثواني فوق.',w:'بيقوي أسفل الضهر والأرداف.',c:['ارفع بعضلات الأرداف، مش بأسفل الضهر','فوق: خط مستقيم من الكتف للركبة (الخط المتقطع)، ومتعديش الخط','الرجلين بعرض الحوض والكعب قريب من الأرداف'],m:'إنك تطلع أعلى من الخط وتقوّس ضهرك.'},
+proneyt:{n:'رفع الدراعات وانت نايم على بطنك',e:'Prone Y & T raises',d:'٨ مرات لكل شكل',s:['نام على بطنك وحط فوطة صغيرة تحت جبهتك.','افرد دراعاتك قدامك زي حرف Y وارفعهم شوية، وثبت ثانيتين.','بعدين افردهم على الجنب زي حرف T وارفع.','ضم لوحين الكتف لبعض وانت بترفع.'],ez:'ارفع دراع واحد بس كل مرة.',w:'أهم تمرين عشان الضهر يفضل مفرود ومايتقوسش.',c:['الرقبة مفرودة وعينك على الأرض، متبصش لقدام','الرفعة صغيرة، ٥ سم كفاية','الحركة من لوح الكتف مش من الإيد']},
+birddog:{n:'الكلب والطير',e:'Bird-dog',d:'٦–٨ مرات لكل ناحية',s:['اقف على إيديك وركبك، وحط مخدة تحت ركبك.','مد دراعك اليمين لقدام ورجلك الشمال لورا في نفس الوقت.','ثبت ٣ ثواني وارجع، وبدّل الناحية.'],ez:'مد الدراع لوحده أو الرجل لوحدها.',w:'بيقوي العضلات اللي حوالين العمود الفقري.',c:['الإيد تحت الكتف والركبة تحت الحوض','الضهر مفرود زي الترابيزة (الخط المتقطع)، لو حطيت عليه كوباية متقعش','مد الرجل لورا مش لفوق، والدراع لقدام في مستوى الضهر']},
+calf:{n:'الوقوف على أطراف الصوابع',e:'Calf raises',d:'١٥–٢٠ مرة',s:['اقف ماسك في الرخامة.','اطلع على أطراف صوابعك لأعلى نقطة.','انزل ببطء.'],hd:'اعمله على رجل واحدة.',w:'السمانة بيسموها القلب التاني، لأنها بتساعد الدم يطلع من الرجل لفوق.',c:['اطلع على الصوابع الكبيرة، مش على الجنب','الركبة مفرودة','النزول أبطأ من الطلوع']},
+wallsit:{n:'القعدة على الحيطة',e:'Wall sit',d:'٢٠–٣٠ ثانية في كل جولة، وزوّد بالتدريج لحد دقيقة',s:['اسند ضهرك على الحيطة ورجليك قدامك خطوة.','انزل شوية كأنك هتقعد على كرسي عالي.','ثبت واتنفس عادي، ماتكتمش نفسك.'],ez:'انزل نزلة صغيرة بس، ده كفاية في الأول.',w:'بيقوي الفخد والركبة ثابتة. وفي الأبحاث من أحسن التمارين لصحة الضغط.',t:30,c:['ضهرك كله لازق في الحيطة','الركبة فوق الكعب بالظبط (الخط الرأسي)، مش قدام الصوابع','أقصى نزول إن الوسط يوصل للخط الأفقي. في الأول انزل أقل من كده بكتير','لو الركبة وجعت، اطلع لفوق شوية'],m:'كتم النفَس. عد الثواني بصوت عالي عشان تفضل تتنفس.'},
+plank:{n:'البلانك على الرخامة',e:'Counter plank',d:'٢٠–٣٠ ثانية في كل جولة',s:['حط إيديك أو كوعك على حرف الرخامة.','رجّع رجليك لورا لحد ما جسمك يبقى مفرود زي اللوح.','شد بطنك واتنفس عادي.'],hd:'اعمله على كرسي ثابت أوطى.',t:20,c:['الكوع تحت الكتف','من الكعب للراس خط واحد (الخط المتقطع)','شد بطنك كأن حد هيزقك فيها، واتنفس عادي'],m:'إن الوسط ينزل لتحت.'},
+oneleg:{n:'الوقوف على رجل واحدة',e:'Single-leg stand',d:'٣ مرات لكل رجل، لحد ٣٠ ثانية',s:['اقف جنب الرخامة وامسك فيها بصباع واحد.','ارفع رجل من الأرض وثبت.','لما يسهل، سيب إيدك.'],w:'التوازن هو اللي بيحميك من الوقعة. اعمله دايمًا جنب حاجة تمسك فيها.',t:30,c:['بص لنقطة ثابتة قدامك','الوسط مستوي، متميلش على الجنب','الرجل اللي واقف عليها مفرودة بس مش مقفولة']},
+tandem:{n:'المشي كعب في صباع',e:'Heel-to-toe walk',d:'١٠ خطوات × مرتين',s:['امشي في خط مستقيم جنب الحيطة.','حط كعب الرجل قدام صوابع الرجل التانية على طول.','بص قدامك مش على رجليك.']},
+walk:{n:'المشي',e:'Brisk walk',d:'٣٠–٤٠ دقيقة',s:['امشي بسرعة تقدر تتكلم فيها، بس متقدرش تغني.','لو مش قادر تكمل مرة واحدة، قسّمها ٣ مرات × ١٠–١٥ دقيقة.','لو الجو مش مناسب، امشي جوه البيت أو في مول.'],w:'المشي بيقوي القلب والرئة، وبيشغّل السمانة اللي بترجّع الدم من الرجلين.',c:['راسك مرفوعة وكتافك لورا','الكعب ينزل الأول وبعدين الصوابع','دراعاتك بتتحرك عكس رجليك']},
+walkl:{f:'walk',n:'مشي خفيف',e:'Easy walk',d:'٢٠–٣٠ دقيقة',s:['امشي على راحتك من غير نهجان.','ممكن تقسّمه مرتين.']},
+walkx:{f:'walk',n:'مشي إضافي (اختياري)',e:'Extra walk',d:'١٥–٢٠ دقيقة',s:['لو عندك وقت ونَفَس، امشي بعد التمرين أو في وقت تاني من اليوم.']},
+chintuck:{n:'دقن لجوه',e:'Chin tuck',d:'١٠ مرات، ثبت ٥ ثواني',s:['اقعد أو اقف وضهرك مفرود.','رجّع دقنك لورا كأنك بتعمل دقن مزدوجة، من غير ما تبص لتحت.','ثبت ٥ ثواني وارتاح.'],w:'بيرجّع الراس فوق الكتاف، وبيقلل وجع الرقبة.',c:['الدقن ترجع لورا في خط مستقيم، مش لتحت','الودن ترجع فوق الكتف (الخط المتقطع)','الكتاف نازلة ومرتاحة']},
+neckiso:{n:'تقوية الرقبة بالإيد',e:'Neck isometrics',d:'٥ مرات لكل اتجاه، ٥ ثواني',s:['حط كفك على جبهتك.','ازق راسك في إيدك وإيدك تمنعها، والراس متتحركش.','كرر على الجنب اليمين والشمال وورا الراس.'],ez:'ازق بخفة، نص قوتك أو أقل.'},
+wallangel:{n:'الملاك على الحيطة',e:'Wall angels',d:'١٠ مرات',s:['الزق ضهرك وراسك في الحيطة.','ارفع دراعاتك على شكل W، وضهر إيديك ناحية الحيطة.','طلّعهم لفوق ببطء ونزّلهم.'],ez:'مش لازم إيدك تلمس الحيطة، اطلع على قد ما تقدر.',w:'بيفتح الصدر وبيقوي أعلى الضهر ضد التقوس.',c:['الراس وأعلى الضهر والأرداف لازقين في الحيطة','أسفل الضهر قريب من الحيطة، متقوسوش','طلّع لحد النقطة اللي ضهرك لسه لازق فيها بس']},
+thoracic:{n:'فرد أعلى الضهر على الكرسي',e:'Chair back extension',d:'١٠ مرات',s:['اقعد على كرسي ثابت ضهره يوصل لنص ضهرك.','شبّك إيديك ورا راسك.','ميّل لورا فوق ضهر الكرسي بهدوء وارجع.'],ez:'اتحرك على قد ما يريحك، من غير وجع.'},
+doorway:{n:'إطالة الصدر على الباب',e:'Doorway chest stretch',d:'مرتين × ٣٠ ثانية',s:['حط دراعك على حلق الباب والكوع في مستوى الكتف.','اخطي خطوة صغيرة لقدام لحد ما تحس بشد خفيف في صدرك.','ثبت واتنفس.'],t:30},
+pendulum:{n:'البندول للكتف',e:'Pendulum swings',d:'دقيقة لكل دراع',s:['اسند إيد على ترابيزة وميّل لقدام.','سيب الدراع التاني سايب لتحت.','حرك جسمك بخفة عشان الدراع يتمرجح في دواير صغيرة.'],w:'بيحرك مفصل الكتف من غير مجهود. ممتاز في الأيام الباردة بعد دش دافي.',t:60,c:['الدراع سايب خالص، متحركوش بعضلاته','الحركة جاية من جسمك']},
+wallwalk:{n:'طلوع الصوابع على الحيطة',e:'Wall finger walk',d:'١٠ مرات',s:['اقف قدام الحيطة.','خلّي صوابعك تمشي على الحيطة لفوق لأعلى نقطة مريحة.','ثبت ٥ ثواني وانزل.']},
+prone:{n:'النوم على البطن',e:'Prone lying',d:'٢–٣ دقايق',s:['نام على بطنك ودراعاتك جنبك.','سيب ضهرك يرتاح واتنفس بهدوء.'],ez:'لو صعب، حط مخدة تحت بطنك، أو اعمله على السرير.',t:120},
+slr:{n:'رفع الرجل مفرودة',e:'Straight leg raise',d:'١٠ لكل رجل',s:['نام على ضهرك، رجل مثنية ورجل مفرودة.','شد الفخد وارفع الرجل المفرودة لمستوى الركبة التانية.','نزّلها ببطء.'],c:['الرجل اللي بترفعها تفضل مفرودة طول الوقت','ارفع لحد مستوى الركبة التانية بس (الخط المتقطع)','أسفل ضهرك لازق في الأرض']},
+calfstretch:{n:'إطالة السمانة',e:'Calf stretch',d:'٣٠ ثانية لكل رجل',s:['إيديك على الحيطة، رجل قدام ورجل ورا.','الرجل اللي ورا مفرودة وكعبها على الأرض.','ميّل لقدام لحد ما تحس بشد في السمانة.'],t:30,c:['صوابع الرجلين لقدام','كعب الرجل اللي ورا لازق في الأرض','شد خفيف، مش وجع']},
+hamstring:{n:'إطالة ورا الفخد',e:'Seated hamstring stretch',d:'٣٠ ثانية لكل رجل',s:['اقعد على طرف الكرسي وافرد رجل قدامك على الكعب.','ميّل لقدام من الوسط وضهرك مفرود.','وقف أول ما تحس بشد خفيف.'],t:30},
+legsup:{n:'رفع الرجلين',e:'Legs up rest',d:'٥ دقايق',s:['نام على ضهرك وحط رجليك على كرسي أو مخدات عالية.','خلّي الرجلين أعلى من مستوى القلب.','اتنفس بهدوء وحرك صوابعك.'],w:'بيساعد الدم يرجع من الرجلين، وبيقلل التورم والتقل في الرجل.',t:300},
+breathe:{n:'تنفس عميق',e:'Deep breathing',d:'دقيقة',s:['اقعد مرتاح وإيدك على بطنك.','خد نفس من مناخيرك في ٤ عدّات، وبطنك تطلع.','طلّعه من بقك في ٦ عدّات.'],t:60}
+};
+const GL={m:['مرونة الحركة','c-m'],f:['التوازن ومنع الوقعة','c-f'],j:['قوة المفاصل','c-j'],s:['بناء العضلات','c-s']};
+const TAG={march:'m',shoulders:'mj',ankles:'jm',kneeext:'j',kneehold:'js',hipswing:'mf',sts:'sf',wallpush:'s',bridge:'sj',proneyt:'sm',birddog:'sf',calf:'sf',wallsit:'sj',plank:'s',oneleg:'f',tandem:'f',walk:'fj',walkl:'fj',walkx:'fj',chintuck:'m',neckiso:'sj',wallangel:'m',thoracic:'m',doorway:'m',pendulum:'jm',wallwalk:'mj',prone:'m',slr:'sj',calfstretch:'m',hamstring:'m'};
+const chips=id=>TAG[id]?`<div class="chips">${[...TAG[id]].map(c=>`<span class="chip ${GL[c][1]}">${GL[c][0]}</span>`).join('')}</div>`:'';
+const LV={
+sts:['كرسي عالي (بمخدة) وتسند بإيديك على رجليك','كرسي عادي من غير ما تسند','انزل في ٣ ثواني، واقف ثانية قبل ما تلمس الكرسي','حمّل وزنك أكتر على رجل واحدة، والتانية قدامها شوية'],
+wallpush:['على الحيطة','على حرف الرخامة','على كرسي ثابت أو كنبة','على الأرض على ركبك'],
+bridge:['رفعة لنص المسافة','رفعة كاملة وثبت ثانيتين','ثبت ٥ ثواني فوق','على رجل واحدة، والتانية مفرودة'],
+proneyt:['دراع واحد كل مرة','الدراعين مع بعض','ثبت ٥ ثواني فوق'],
+birddog:['دراع لوحده أو رجل لوحدها','دراع ورجل مع بعض','ثبت ٥ ثواني'],
+calf:['على الرجلين، ماسك بإيديك','على الرجلين، ماسك بصباع واحد','على رجل واحدة، ماسك','على رجل واحدة على طرف أول سلمة، ماسك في الدرابزين'],
+wallsit:['نزلة صغيرة، ٢٠ ثانية','نزلة متوسطة، ٣٠–٤٥ ثانية','أوطى شوية، ٤٥–٦٠ ثانية','الفخد قريب من الأفقي، دقيقة لدقيقتين'],
+plank:['على الحيطة','على الرخامة','على كرسي ثابت','على الأرض على ركبك'],
+oneleg:['ماسك بإيدك','ماسك بصباع واحد','من غير ما تمسك، جنب الرخامة','من غير ما تمسك، وتلف راسك يمين وشمال بالراحة'],
+kneehold:['ثبت ٥ ثواني','ثبت ١٠ ثواني','٢٠ مرة لكل رجل، ثبت ١٠ ثواني'],
+slr:['لحد نص المسافة','لمستوى الركبة التانية','ثبت ٣ ثواني فوق']
+};
+const lvOf=id=>{const m=ls.get('ff_lv',{});return Math.min(m[id]||0,(LV[id]||[1]).length-1)};
+const lvLine=id=>LV[id]?`<p class="curlv">مستواك: <b>${AR(lvOf(id)+1)} من ${AR(LV[id].length)}</b> · ${LV[id][lvOf(id)]}</p>`:'';
+function goalLists(){for(const g of 'mfjs'){const el=document.getElementById('gl-'+g);if(!el)continue;const ids=Object.keys(TAG).filter(k=>TAG[k].includes(g)&&!E[k].f);el.textContent='التمارين: '+ids.map(k=>E[k].n).join('، ')}}
+function ladders(){document.getElementById('ladders').innerHTML=Object.keys(LV).map(id=>`<div class="lad"><h3>${E[id].n}</h3>${chips(id)}<ol>${LV[id].map((x,i)=>`<li${i===lvOf(id)?' class="cur"':''}>${x}${i===lvOf(id)?' ← مستواك':''}</li>`).join('')}</ol></div>`).join('')}
+const S={
+A:{t:'يوم القوة والتوازن',d:'٦٠–٧٥ دقيقة',b:[
+{h:'الإحماء',m:'١٠ دقايق',r:0,i:['march','shoulders','ankles','kneeext','hipswing']},
+{h:'القوة',m:'٣٠–٣٥ دقيقة',r:45,rr:120,rounds:1,n:'اعمل التمارين دي ورا بعض، دي جولة. أول أسبوعين جولة أو اتنين، وبعد كده ٣ جولات. آخر ٢–٣ عدّات في كل تمرين المفروض يبقوا تقال شوية.',i:['sts','wallpush','bridge','proneyt','birddog','calf','wallsit','plank']},
+{h:'التوازن',m:'٥–٨ دقايق',r:30,i:['oneleg','tandem']},
+{h:'التهدئة',m:'١٠ دقايق',r:0,i:['calfstretch','hamstring','legsup']},
+{h:'إضافي',m:'لو عندك وقت',r:0,i:['walkx']}]},
+B:{t:'يوم المشي والضهر والمفاصل',d:'٦٠–٧٥ دقيقة',b:[
+{h:'المشي',m:'٣٠–٤٠ دقيقة',r:60,i:['walk']},
+{h:'الضهر والرقبة والكتاف',m:'١٥ دقيقة',r:20,n:'لو الجو برد، خد دش دافي أو حط فوطة سخنة على الكتف والرقبة قبل ما تبدأ.',i:['chintuck','neckiso','wallangel','thoracic','doorway','pendulum','wallwalk','prone']},
+{h:'الركبة والرجلين',m:'١٠ دقايق',r:30,i:['kneehold','slr','ankles','calf']},
+{h:'التهدئة',m:'١٠ دقايق',r:0,i:['calfstretch','hamstring','legsup','breathe']}]},
+C:{t:'يوم خفيف',d:'٣٥–٤٥ دقيقة',b:[
+{h:'مشي خفيف',m:'٢٠–٣٠ دقيقة',r:60,i:['walkl']},
+{h:'حركة خفيفة',m:'١٠ دقايق',r:15,i:['shoulders','chintuck','wallangel','ankles']},
+{h:'راحة',m:'٥ دقايق',r:0,i:['legsup','breathe']}]}
+};
+const PLAN=['A','B','A','B','A','B','C'];
+const DN=['السبت','الحد','الإتنين','التلات','الأربع','الخميس','الجمعة'];
+/* ---------- animation engine ---------- */
+const LIMBS=[['far',['P','K2','A2','T2']],['far',['N','E2','W2']],['',['N','P']],['',['P','K1','A1','T1']],['',['N','E1','W1']]];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function phases(d){const n=d.k.length,du=d.du||1100,h0=(d.hd||[])[0]??500,h1=(d.hd||[])[1]??800,ph=[];
+ph.push({a:0,b:0,t:h0});for(let i=0;i<n-1;i++)ph.push({a:i,b:i+1,t:du});
+ph.push({a:n-1,b:n-1,t:h1});for(let i=n-1;i>0;i--)ph.push({a:i,b:i-1,t:du});
+if(n===1)return [{a:0,b:0,t:du}];return ph}
+function capIdx(d,i){const n=d.k.length;if(n<=2)return i;return i} // captions are listed per phase
+function poseAt(d,ph,t){let i=0;while(t>=ph[i].t){t-=ph[i].t;i=(i+1)%ph.length}
+const p=ph[i],x=p.t?t/p.t:0,e=.5-.5*Math.cos(Math.PI*x),A=d.k[p.a],B=d.k[p.b],o={};
+for(const k in A)o[k]=[A[k][0]+(B[k][0]-A[k][0])*e,A[k][1]+(B[k][1]-A[k][1])*e];return {o,i}}
+function svgFor(key,big){const d=D[key];return `<svg viewBox="0 0 120 92" aria-hidden="true">${d.x0||''}<path class="fl" d="M2 84H118"/>${d.p||''}${d.g||''}${LIMBS.map(l=>`<path class="fg ${l[0]}"/>`).join('')}<circle class="hd" r="6.5"/></svg>`}
+function paint(svg,o){const ps=svg.querySelectorAll('path.fg');LIMBS.forEach((l,j)=>{ps[j].setAttribute('d','M'+l[1].map(k=>o[k][0].toFixed(1)+' '+o[k][1].toFixed(1)).join('L'))});const h=svg.querySelector('.hd');h.setAttribute('cx',o.H[0]);h.setAttribute('cy',o.H[1])}
+const anims=new Set();
+function animator(el,key,capEl,onPhase){const d=D[key],ph=phases(d),total=ph.reduce((s,p)=>s+p.t,0);
+const a={el,svg:el.querySelector('svg'),d,ph,total,t:0,last:null,speed:1,run:true,capEl,onPhase,pi:-1};
+const st=poseAt(d,ph,RM?ph[0].t+ (ph[1]?ph[1].t:0)-1:0);paint(a.svg,st.o);setCap(a,st.i);return a}
+function setCap(a,i){if(i===a.pi)return;a.pi=i;const c=a.d.cap[i%a.d.cap.length]||'';if(a.capEl)a.capEl.textContent=c;if(a.onPhase)a.onPhase(i)}
+function loop(ts){for(const a of anims){if(!a.run){a.last=null;continue}if(a.last!=null)a.t=(a.t+(ts-a.last)*a.speed)%a.total;a.last=ts;const st=poseAt(a.d,a.ph,a.t);paint(a.svg,st.o);setCap(a,st.i)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const cardAnims=new Map();
+const io=new IntersectionObserver(es=>{for(const e of es){const a=cardAnims.get(e.target);if(!a)continue;if(e.isIntersecting&&!RM)anims.add(a);else anims.delete(a)}},{rootMargin:'100px'});
+/* ---------- storage + week ---------- */
+const ls={del(k){try{localStorage.removeItem(k)}catch(e){}},get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const now=new Date();now.setHours(12,0,0,0);
+// personal 7-day cycle: starts the day the person does their first exercise
+const DAY=864e5;
+const startIso=ls.get('ff_start',null);
+const start=startIso?new Date(startIso+'T12:00:00'):new Date(now);
+const off=Math.max(0,Math.floor(Math.round((now-start)/DAY)/7)*7);
+const c0=new Date(start);c0.setDate(start.getDate()+off);
+const dates=[...Array(7)].map((_,i)=>{const d=new Date(c0);d.setDate(c0.getDate()+i);return d});
+const tIdx=dates.findIndex(d=>iso(d)===iso(now));
+const wk=i=>(dates[i].getDay()+1)%7;
+let sel=tIdx;
+let done=ls.get('ff_done',{});
+const items=k=>S[k].b.flatMap(b=>b.i);
+function streak(){let c=0;const d=new Date(now);if(!done[iso(d)])d.setDate(d.getDate()-1);while(done[iso(d)]){c++;d.setDate(d.getDate()-1)}return c}
+function header(){
+const k=PLAN[wk(sel)];
+document.getElementById('when').textContent=sel===tIdx?'النهارده':'برنامج يوم';
+document.getElementById('dname').textContent=DN[wk(sel)];
+document.getElementById('sname').textContent=S[k].t+' · '+S[k].d;
+document.getElementById('week').innerHTML=dates.map((x,i)=>`<button type="button" class="wd${done[iso(x)]?' done':''}${i===tIdx?' today':''}${i===sel?' sel':''}" data-i="${i}">${done[iso(x)]?'✓ ':''}${DN[wk(i)]}</button>`).join('');
+{const n=streak();document.getElementById('streakw').innerHTML=n?`<b>${AR(n)}</b> ${n===1?'يوم':'أيام'} ورا بعض، كمّل!`:'خلّص تمرين النهارده وابدأ سلسلة أيامك';}
+}
+const fmt=s=>s>=60?AR(Math.floor(s/60))+':'+AR(String(s%60).padStart(2,'0')):AR(s)+' ث';
+function card(id,ch,b,last){
+const e=E[id],on=ch.includes(id),ak=e.f||id;
+return `<article class="card${on?' ok':''}" id="c-${id}">
+<div><div class="fig" data-a="${ak}">${svgFor(ak)}</div><div class="fcap"></div></div>
+<div><h3>${e.n}</h3><div class="en">${e.e}</div>${chips(id)}<span class="dose">${e.d}</span>${lvLine(id)}
+<ol>${e.s.map(x=>`<li>${x}</li>`).join('')}</ol>
+${e.ez?`<p class="tip"><b>أسهل:</b> ${e.ez}</p>`:''}${e.hd?`<p class="tip"><b>أصعب:</b> ${e.hd}</p>`:''}${e.w?`<p class="why">${e.w}</p>`:''}</div>
+<div class="rest">⏸ ${restAfter(b,last)}</div>
+<div class="acts"><button type="button" class="btn" data-v="${id}">▶ شوف الحركة بالتفصيل</button>
+<button type="button" class="btn chk" data-c="${id}" aria-pressed="${on}">${on?'✓ خلص':'خلصته'}</button>
+${e.t?`<button type="button" class="btn tm" data-t="${e.t}">عداد ${fmt(e.t)}</button>`:''}</div></article>`;
+}
+function stepCount(k,r){return S[k].b.reduce((n,b)=>n+b.i.length*(b.rounds?r:1),0)}
+function plan(){
+for(const a of cardAnims.values())anims.delete(a);cardAnims.clear();io.disconnect();
+const d=iso(dates[sel]),k=PLAN[wk(sel)],dn=!!done[d],sv=ls.get('ff_gi_'+d,null);
+const v=document.getElementById('v-plan');
+let startTxt=`▶ ابدأ تمرين ${sel===tIdx?'النهارده':'يوم '+DN[wk(sel)]}`;
+if(!dn&&sv&&sv.i>0)startTxt=`▶ كمّل التمرين (وصلت لـ${AR(sv.i+1)} من ${AR(stepCount(k,sv.r))})`;
+if(dn)startTxt='↻ اعمل التمرين تاني';
+v.innerHTML=(sel===tIdx?'':`<div class="note">بتتفرج على برنامج يوم ${DN[wk(sel)]}. <button type="button" class="btn" id="back">ارجع للنهارده</button></div>`)+
+(PLAN[wk(sel)]==='C'?`<div class="treat" style="margin:0 0 18px"><h3>${sel===tIdx?'النهارده':'الجمعة'} يوم الحلو</h3><p>مسموح بوجبة واحدة بتحبها وقطعة حلو واحدة. التفاصيل في تبويب الأكل.</p></div>`:'')+
+(dn?`<div class="donebar">✓ تمرين اليوم ده خلص. برافو!</div>`:'')+
+`<button type="button" class="gbtn" id="gstart">${startTxt}</button>`+
+`<p class="why" style="margin:-10px 0 18px">التمرين هيمشي معاك خطوة بخطوة: الحركة، والعداد، ووقت الراحة. ولو عايز تشوف أي تمرين قبل ما تبدأ، دوس عليه في القايمة.</p>`+
+S[k].b.map(b=>`<section class="block"><div class="bh"><h2>${b.h}</h2><span>${b.m}${b.rounds?' · من ١ لـ٣ جولات':''}</span></div><div class="rows">${b.i.map(id=>{const e=E[id],ak=e.f||id;return `<button type="button" class="row" data-v="${id}"><span class="mini" data-a="${ak}">${svgFor(ak)}</span><span class="rt"><b>${e.n}</b><small>${e.d}</small></span><span class="go" aria-hidden="true">‹</span></button>`}).join('')}</div></section>`).join('')+
+`<div class="gnav"><button type="button" class="btn" id="reset">↺ امسح تقدم اليوم ده</button><button type="button" class="btn" id="wipe">🗑 امسح كل التقدم وابدأ من الأول</button></div>
+<p class="why" style="text-align:center">كل يوم بيبدأ فاضي لوحده، والأسبوع بيتجدد لوحده كل ٧ أيام من أول يوم بدأت فيه.</p>
+<details class="inst"><summary>📲 ثبّت الصفحة على الشاشة الرئيسية للموبايل</summary>
+<p>عشان تفتحها بضغطة واحدة زي أي تطبيق، وتشتغل كمان من غير نت. لازم الأول تفتح اللينك في المتصفح نفسه (Chrome أو Safari)، مش جوه واتساب.</p>
+<h3>أندرويد (Chrome)</h3><ol><li>افتح اللينك في Chrome.</li><li>دوس على التلات نقط ⋮ فوق.</li><li>اختار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية" (<bdi>Install app / Add to Home screen</bdi>).</li><li>دوس "إضافة".</li></ol>
+<h3>آيفون (Safari)</h3><ol><li>افتح اللينك في Safari.</li><li>دوس على زرار المشاركة (المربع اللي طالع منه سهم) تحت.</li><li>انزل واختار "إضافة إلى الشاشة الرئيسية" أو <bdi>Add to Home Screen</bdi>.</li><li>دوس "إضافة".</li></ol>
+<p class="why">هتلاقي أيقونة على الشاشة الرئيسية، ولما تفتحها هتلاقي تقدمك زي ما هو.</p></details>
+<p class="foot">البرنامج عام للكل، ومش بديل عن كلام دكتورك. اقرا "قواعد مهمة" قبل أول يوم.</p>`;
+v.querySelectorAll('.mini').forEach(f=>{const a=animator(f,f.dataset.a,null);cardAnims.set(f,a);io.observe(f)});
+}
+function all(){header();plan()}
+/* ---------- detail player ---------- */
+let pa=null;
+function openPlayer(id){
+const e=E[id],ak=e.f||id,d=D[ak];
+document.getElementById('pt').textContent=e.n;document.getElementById('pe').textContent=e.e+' · '+e.d.replace(/<[^>]+>/g,'');
+const st=document.getElementById('stage');st.innerHTML=svgFor(ak,true);
+const n=d.cap.length;document.getElementById('pdots').innerHTML=Array.from({length:n},()=>'<i></i>').join('');
+const dots=document.querySelectorAll('#pdots i');
+pa=animator(st,ak,document.getElementById('pcap'),i=>dots.forEach((x,j)=>x.classList.toggle('on',j===i%n)));
+pa.speed=1;anims.add(pa);
+document.getElementById('pplay').textContent='⏸ وقّف';document.getElementById('pslow').textContent='🐢 أبطأ';
+document.getElementById('pbody').innerHTML=chips(id)+
+(LV[id]?`<h3>اختار مستواك</h3><div class="lvl">${LV[id].map((x,i)=>`<button type="button" class="btn" data-lv="${id}" data-l="${i}" aria-pressed="${i===lvOf(id)}">${AR(i+1)}. ${x}</button>`).join('')}</div><p class="why">لما تعمل أعلى عدد في كل الجولات وتحس إنك لسه قادر تعمل عدّتين زيادة، انقل للمستوى اللي بعده.</p>`:'')+
+`<h3>الخطوات</h3><ol>${e.s.map(x=>`<li>${x}</li>`).join('')}</ol>`+
+(e.c?`<h3>خلي بالك من</h3><ul>${e.c.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+
+(e.m?`<div class="mist"><b>الغلطة المشهورة:</b> ${e.m}</div>`:'')+
+(e.ez?`<p class="tip"><b>أسهل:</b> ${e.ez}</p>`:'')+(e.hd?`<p class="tip"><b>أصعب:</b> ${e.hd}</p>`:'')+
+(d.g?`<p class="why">الخط المتقطع البرتقالي في الرسمة هو المقياس: لحد فين تنزل أو تطلع، أو الخط اللي جسمك لازم يبقى عليه.</p>`:'')+
+`<p class="why">الخيال الفاتح هو الدراع أو الرجل اللي في الناحية التانية.</p>`;
+const bl=G?'→ رجوع للتمرين':'→ رجوع';document.getElementById('pclose').textContent=bl;document.getElementById('pclose2').textContent=bl;
+navTok++;try{location.hash='detail'}catch(e){}
+const ov=document.getElementById('ov');ov.hidden=false;document.body.style.overflow='hidden';document.querySelector('#ov .pl').scrollTop=0;document.getElementById('pclose').focus();
+}
+function closePlayer(){hush();if(pa)anims.delete(pa);pa=null;document.getElementById('ov').hidden=true;document.body.style.overflow=G?'hidden':''}
+/* ---------- rest text, speech, zoom ---------- */
+const secTxt=s=>s===60?'دقيقة':s===120?'دقيقتين':s>60?AR(Math.round(s/60))+' دقايق':AR(s)+' ثانية';
+function restAfter(b,last){if(b.rounds&&last)return 'آخر تمرين في الجولة: ارتاح '+secTxt(b.rr)+' وابدأ الجولة الجاية';return b.r?'الراحة بعد التمرين ده: '+secTxt(b.r):'من غير راحة: كمّل على التمرين اللي بعده على طول'}
+function restTxt(b){if(!b.r&&!b.rr)return 'من غير راحة، من تمرين للتاني على طول';return (b.r?secTxt(b.r)+' بين كل تمرين والتاني':'')+(b.rr?'، و'+secTxt(b.rr)+' بين كل جولة والتانية':'')}
+function sayMsg(btn,txt){let m=btn.parentElement.querySelector('.smsg');if(!m){m=document.createElement('p');m.className='smsg';btn.parentElement.appendChild(m)}m.textContent=txt}
+function hush(){}
+const ZL=[1,1.15,1.3];let zi=ls.get('ff_z',0);
+function applyZ(){document.documentElement.style.setProperty('--z',ZL[zi]);const b=document.getElementById('zoom');b.textContent=zi===ZL.length-1?'أ− رجّع الخط':'أ+ تكبير الخط'}
+/* ---------- guided session ---------- */
+let G=null;
+const gp=()=>document.getElementById('gsp');
+function gClear(){if(!G)return;if(G.anim)anims.delete(G.anim);G.anim=null;clearInterval(G.ri);hush()}
+function gOpen(){navTok++;try{location.hash='session'}catch(e){}const k=PLAN[wk(sel)];G={k,rounds:ls.get('ff_rounds',2),i:0};document.getElementById('gs').hidden=false;document.body.style.overflow='hidden';gIntro()}
+function gClose(){gClear();G=null;document.getElementById('gs').hidden=true;document.body.style.overflow='';all()}
+function gHead(t,sub){return `<div class="plh sticky"><div><h2>${t}</h2><div class="en" style="direction:rtl">${sub||''}</div></div><button type="button" class="btn" id="gx">اقفل ✕</button></div>`}
+function gIntro(){const s=S[G.k],hasR=s.b.some(b=>b.rounds);const sv=ls.get('ff_gi_'+iso(dates[sel]),null);
+gp().innerHTML=gHead(s.t,DN[wk(sel)]+' · '+s.d)+`<p>هتمشي تمرين تمرين. كل تمرين هتشوف حركته وشرحه، ولما تخلص دوس "التالي". بين التمارين هيظهر لك عداد الراحة لوحده.</p>`+
+(hasR?`<h3>كام جولة قوة النهارده؟</h3><div class="rnd">${[1,2,3].map(n=>`<button type="button" class="btn" data-gr="${n}" aria-pressed="${n===G.rounds}">${AR(n)} ${n===1?'جولة':'جولات'}</button>`).join('')}</div><p class="why">أول أسبوعين: جولة أو اتنين. بعد كده ٣ جولات.</p>`:'')+
+`<div class="gnav">${sv&&sv.i>0?`<button type="button" class="btn go" id="gres">كمّل من التمرين رقم ${AR(sv.i+1)}</button><button type="button" class="btn" id="ggo">ابدأ من الأول</button>`:'<button type="button" class="btn go" id="ggo">يلا نبدأ</button>'}</div>`;
+(document.getElementById('gres')||document.getElementById('ggo')).focus()}
+function gBuild(){const st=[];S[G.k].b.forEach(b=>{const RR=b.rounds?G.rounds:1;for(let r=1;r<=RR;r++)b.i.forEach((id,j)=>{const last=j===b.i.length-1;st.push({id,b:b.h,r,R:RR,rest:last&&r<RR?(b.rr||0):(b.r||0),rl:last&&r<RR})})});G.steps=st}
+function gStep(i){gClear();G.i=i;ls.set('ff_gi_'+iso(dates[sel]),{i,r:G.rounds});const st=G.steps[i],e=E[st.id],ak=e.f||st.id,n=G.steps.length;
+gp().innerHTML=gHead(S[G.k].t,DN[wk(sel)])+
+`<div class="gmeta">تمرين ${AR(i+1)} من ${AR(n)} · ${st.b}${st.R>1?' · جولة '+AR(st.r)+' من '+AR(st.R):''}</div><div class="gbar"><i style="width:${(i/n*100).toFixed(1)}%"></i></div>`+
+`<div class="gname">${e.n}</div><div class="gdose">${e.d}</div><div style="display:flex;justify-content:center">${chips(st.id)}</div>${lvLine(st.id)}<div class="stage" id="gstage">${svgFor(ak)}</div><div class="bigcap" id="gcap"></div>`+
+`<div class="gnav">${e.t?`<button type="button" class="btn tm" data-t="${e.t}">⏱ عداد ${fmt(e.t)}</button>`:''}<button type="button" class="btn" data-v="${st.id}">▶ الشرح بالتفصيل ونقط مهمة</button></div>`+
+`<ol>${e.s.map(x=>`<li>${x}</li>`).join('')}</ol>`+
+`<div class="rest">⏸ ${i===n-1?'ده آخر تمرين النهارده':st.rest?(st.rl?'خلصت الجولة؟ ارتاح بعده '+secTxt(st.rest):'الراحة بعد التمرين ده: '+secTxt(st.rest)):'من غير راحة: كمّل على اللي بعده على طول'}</div>`+
+`<div class="gnav">${i>0?'<button type="button" class="btn" id="gprev">→ رجوع</button>':''}<button type="button" class="btn go" id="gnext">✓ خلصت، التالي ←</button></div>`;
+G.anim=animator(document.getElementById('gstage'),ak,document.getElementById('gcap'));anims.add(G.anim);gp().scrollTop=0}
+function gDone(i){if(!ls.get('ff_start',null))ls.set('ff_start',iso(now));const d=iso(dates[sel]),k='ff_c_'+d;const ch=ls.get(k,[]);const id=G.steps[i].id;if(!ch.includes(id)){ch.push(id);ls.set(k,ch)}}
+function gNext(){const i=G.i;gDone(i);const st=G.steps[i];if(tm){clearInterval(tm.i);tm=null}
+if(i===G.steps.length-1)return gEnd();
+if(st.rest>0)gRest(i,st.rest,st.rl);else gStep(i+1)}
+function gRest(i,sec,rl){gClear();let s=sec;const nx=E[G.steps[i+1].id];
+gp().innerHTML=gHead(S[G.k].t,DN[wk(sel)])+`<div class="gname">${rl?'خلصت جولة! ارتاح':'ارتاح'}</div><div class="gbig" id="gcount" aria-live="polite">${fmt(s)}</div>`+
+`<p class="gmeta">اشرب مية واتنفس بهدوء.</p><p class="gmeta">التمرين الجاي: <b>${nx.n}</b></p>`+
+`<div class="gnav"><button type="button" class="btn" id="gpause">⏸ إيقاف مؤقت</button><button type="button" class="btn" id="gadd">+ ١٥ ثانية</button><button type="button" class="btn go" id="gskip">كمّل دلوقتي ←</button></div>`;
+try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+G.paused=false;G.ri=setInterval(()=>{if(G.paused)return;s--;const c=document.getElementById('gcount');if(c)c.textContent=fmt(Math.max(s,0));if(s<=0){clearInterval(G.ri);beep();gStep(i+1)}},1000);G.addTo=()=>{s+=15;const c=document.getElementById('gcount');if(c)c.textContent=fmt(s)}}
+function gEnd(){gClear();const d=iso(dates[sel]);ls.del('ff_gi_'+d);done[d]=true;ls.set('ff_done',done);
+gp().innerHTML=gHead(S[G.k].t,DN[wk(sel)])+`<div class="gbig">✓</div><div class="gname">برافو! خلصت تمرين ${DN[wk(sel)]}</div><p class="gmeta">متنساش المية. نشوفك في التمرين الجاي.</p><div class="gnav"><button type="button" class="btn go" id="gx">رجوع للصفحة</button></div>`;beep()}
+/* ---------- phone back button ---------- */
+let navTok=0;
+function backOr(hash,fn){if(location.hash==='#'+hash){const tk=navTok;history.back();setTimeout(()=>{if(tk===navTok&&location.hash==='#'+hash){fn()}},400)}else fn()}
+const uiClosePlayer=()=>backOr('detail',closePlayer);
+const uiCloseG=()=>backOr('session',gClose);
+window.addEventListener('hashchange',()=>{const h=location.hash;if(h!=='#detail'&&pa)closePlayer();if(h!=='#detail'&&h!=='#session'&&G)gClose()});
+/* ---------- timers ---------- */
+let tm=null,actx=null;
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(o=>{const g=actx.createGain(),os=actx.createOscillator();os.frequency.value=880;os.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.2,actx.currentTime+o);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+o+.3);os.start(actx.currentTime+o);os.stop(actx.currentTime+o+.3)})}catch(e){}}
+function timer(b,sec){
+if(tm){clearInterval(tm.i);tm.b.classList.remove('run');tm.b.textContent=tm.l;if(tm.b===b){tm=null;return}}
+try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+let s=sec;const l=b.textContent;b.classList.add('run');b.textContent=fmt(s)+' · وقّف';
+tm={b,l,i:setInterval(()=>{s--;if(s<=0){clearInterval(tm.i);b.classList.remove('run');b.textContent='✓ خلص الوقت';beep();setTimeout(()=>{b.textContent=l},3000);tm=null}else b.textContent=fmt(s)+' · وقّف'},1000)};
+}
+document.addEventListener('click',ev=>{
+if(ev.target.id==='ov'){uiClosePlayer();return}
+const t=ev.target.closest('button');if(!t)return;
+if(t.id==='zoom'){zi=(zi+1)%ZL.length;ls.set('ff_z',zi);applyZ();return}
+if(t.dataset.lv){const m=ls.get('ff_lv',{});m[t.dataset.lv]=+t.dataset.l;ls.set('ff_lv',m);t.parentElement.querySelectorAll('.btn').forEach(b=>b.setAttribute('aria-pressed',b===t));ladders();if(!G)plan();else if(G.steps){const c=document.querySelector('#gsp .curlv');if(c)c.outerHTML=lvLine(G.steps[G.i].id)}return}
+if(t.id==='gstart'){gOpen();return}
+if(t.id==='gx'){uiCloseG();return}
+if(t.dataset.gr){G.rounds=+t.dataset.gr;ls.set('ff_rounds',G.rounds);gIntro();return}
+if(t.id==='ggo'){gBuild();gStep(0);return}
+if(t.id==='gres'){const sv=ls.get('ff_gi_'+iso(dates[sel]),{i:0,r:G.rounds});G.rounds=sv.r;gBuild();gStep(Math.min(sv.i,G.steps.length-1));return}
+if(t.id==='gpause'){G.paused=!G.paused;t.textContent=G.paused?'▶ كمّل':'⏸ إيقاف مؤقت';return}
+if(t.id==='wipe'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='متأكد؟ ده هيمسح كل الأيام والمستويات والقياسات. دوس تاني';return}
+try{Object.keys(localStorage).filter(k=>k.startsWith('ff_')&&k!=='ff_z').forEach(k=>localStorage.removeItem(k))}catch(e){}
+location.reload();return}
+if(t.id==='reset'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='متأكد؟ دوس تاني عشان تمسح تقدم اليوم ده';return}
+const d=iso(dates[sel]);ls.del('ff_c_'+d);ls.del('ff_gi_'+d);delete done[d];ls.set('ff_done',done);all();return}
+if(t.id==='gnext'){gNext();return}
+if(t.id==='gprev'){if(tm){clearInterval(tm.i);tm=null}gStep(G.i-1);return}
+if(t.id==='gskip'){clearInterval(G.ri);gStep(G.i+1);return}
+if(t.id==='gadd'&&G.addTo){G.addTo();return}
+if(t.classList.contains('wd')){sel=+t.dataset.i;all();window.scrollTo({top:0});return}
+if(t.id==='back'){sel=tIdx;all();return}
+if(t.dataset.v&&!t.classList.contains('tab')){openPlayer(t.dataset.v);return}
+if(t.id==='pclose'||t.id==='pclose2'){uiClosePlayer();return}
+if(t.id==='pplay'&&pa){pa.run=!pa.run;t.textContent=pa.run?'⏸ وقّف':'▶ شغّل';return}
+if(t.id==='pslow'&&pa){pa.speed=pa.speed===1?.5:1;t.textContent=pa.speed===1?'🐢 أبطأ':'سرعة عادية';return}
+if(t.dataset.c){const d=iso(dates[sel]),k='ff_c_'+d;let ch=ls.get(k,[]);const id=t.dataset.c;
+ch=ch.includes(id)?ch.filter(x=>x!==id):[...ch,id];ls.set(k,ch);
+if(items(PLAN[wk(sel)]).every(x=>ch.includes(x))){done[d]=true;ls.set('ff_done',done)}
+const c=document.getElementById('c-'+id),on=ch.includes(id);c.classList.toggle('ok',on);t.setAttribute('aria-pressed',on);t.textContent=on?'✓ خلص':'خلصته';header();
+if(done[d]){const f=document.getElementById('fin');f.classList.add('dn');f.textContent='✓ اليوم ده خلص، برافو'}return}
+if(t.dataset.t){timer(t,+t.dataset.t);return}
+if(t.id==='fin'){const d=iso(dates[sel]);if(done[d])delete done[d];else done[d]=true;ls.set('ff_done',done);all();return}
+if(t.classList.contains('tab')){document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+t.dataset.v);return}
+if(t.id==='t30'){timer(t,30);return}
+if(t.dataset.del!=null){const h=ls.get('ff_test',[]);const i=+t.dataset.del;lastDel={i,x:h[i]};h.splice(i,1);ls.set('ff_test',h);hist();return}
+if(t.id==='undob'&&lastDel){const h=ls.get('ff_test',[]);h.splice(lastDel.i,0,lastDel.x);ls.set('ff_test',h);lastDel=null;hist();return}
+if(t.id==='tsave'){lastDel=null;const v=parseInt(document.getElementById('tval').value,10);if(isNaN(v)||v<0)return;const h=ls.get('ff_test',[]);h.unshift({d:iso(now),v});ls.set('ff_test',h);document.getElementById('tval').value='';hist();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(pa)uiClosePlayer();else if(G)uiCloseG()}});
+let lastDel=null;
+function hist(){const h=ls.get('ff_test',[]);document.getElementById('hist').innerHTML=h.length?h.map((x,i)=>`<li><span>قياس رقم ${AR(h.length-i)}</span><b>${AR(x.v)} مرة</b><button type="button" class="del" data-del="${i}" aria-label="امسح القياس ده">−</button></li>`).join(''):'<li><span>لسه مفيش قياس. اعمل أول واحد النهارده.</span></li>';document.getElementById('undo').hidden=!lastDel}
+if(location.hash==='#detail'||location.hash==='#session'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+applyZ();all();hist();ladders();goalLists();
+}
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
+</body>
+</html>
