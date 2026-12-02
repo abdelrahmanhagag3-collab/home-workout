@@ -738,7 +738,7 @@ const c=document.getElementById('c-'+id),on=ch.includes(id);c.classList.toggle('
 if(done[d]){const f=document.getElementById('fin');f.classList.add('dn');f.textContent='✓ اليوم ده خلص، برافو'}return}
 if(t.dataset.t){timer(t,+t.dataset.t);return}
 if(t.id==='fin'){const d=iso(dates[sel]);if(done[d])delete done[d];else done[d]=true;ls.set('ff_done',done);all();return}
-if(t.classList.contains('tab')){document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+t.dataset.v);return}
+if(t.classList.contains('tab')){document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+t.dataset.v);{const m=document.querySelector('main'),nv=document.querySelector('nav');const y=m.getBoundingClientRect().top+window.scrollY-nv.offsetHeight;if(window.scrollY>y)window.scrollTo({top:Math.max(0,y)})}return}
 if(t.id==='t30'){timer(t,30);return}
 if(t.dataset.del!=null){const h=ls.get('ff_test',[]);const i=+t.dataset.del;lastDel={i,x:h[i]};h.splice(i,1);ls.set('ff_test',h);hist();return}
 if(t.id==='undob'&&lastDel){const h=ls.get('ff_test',[]);h.splice(lastDel.i,0,lastDel.x);ls.set('ff_test',h);lastDel=null;hist();return}
